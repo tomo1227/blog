@@ -1,0 +1,24 @@
+name: blog
+version: 1.0.0
+description: Agent dependencies for blog
+targets:
+  - copilot
+dependencies:
+  apm:
+    # Git
+    - github/awesome-copilot/skills/git-commit
+
+    # UI
+    - anthropics/skills/skills/frontend-design
+
+    # Hono
+    - honojs/skills/skills/hono
+
+    # Cloudflare
+    - cloudflare/skills/skills/workers-best-practices
+    - cloudflare/skills/skills/frameworks-on-cloudflare
+
+  mcp: []
+# apm pack に含めるローカルコンテンツ
+includes: []
+scripts: {}

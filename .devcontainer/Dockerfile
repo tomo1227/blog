@@ -37,6 +37,8 @@ SHELL ["/bin/bash", "-c"]
 CMD ["/bin/bash"]
 RUN source /home/${USERNAME}/.bashrc
 
+ENV PATH="/home/${USERNAME}/.local/bin:${PATH}"
+
 RUN curl -fsSL https://aka.ms/apm-unix -o /tmp/apm-install.sh \
     && sh /tmp/apm-install.sh \
     && rm /tmp/apm-install.sh \
