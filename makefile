@@ -48,4 +48,4 @@ css:
 
 .PHONY: apm_ci
 apm_ci:
-	apm install --policy ./apm-policy.yml --frozen
+	apm install --frozen
