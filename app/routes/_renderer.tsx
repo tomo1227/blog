@@ -55,6 +55,8 @@ export default jsxRenderer(({ children, frontmatter, title, entryName }) => {
         <link rel="icon" href="/static/assets/favicon.ico" />
         <link rel="apple-touch-icon" href="/static/assets/apple-touch-icon.png" />
         <link rel="manifest" href="/static/assets/site.webmanifest" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+        <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
       </head>
       {/* Google tag (gtag.js) */}
       <script
