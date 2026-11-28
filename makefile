@@ -45,3 +45,7 @@ log:
 .PHONY: css
 css:
 	bunx @tailwindcss/cli -i ./app/tailwind.css -o ./static/assets/tailwind.css --watch
+
+.PHONY: apm_ci
+apm_ci:
+	apm install --policy ./apm-policy.yml --frozen
