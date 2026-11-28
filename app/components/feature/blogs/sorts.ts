@@ -25,7 +25,14 @@ const sortByDateDesc = ():
   };
 };
 
+let memoizedPosts: {
+  entryName: string;
+  frontmatter: Frontmatter;
+  Component: (props: MDXProps) => JSX.Element;
+}[] | undefined;
+
 export const getPosts = () => {
+  if (memoizedPosts) return memoizedPosts;
   const postsData = Object.entries(posts)
     .sort(sortByDateDesc())
     .map(([path, post]) => {
@@ -34,6 +41,7 @@ export const getPosts = () => {
       const { default: Component } = post;
       return { entryName, frontmatter, Component };
     });
+  memoizedPosts = postsData;
   return postsData;
 };
 
