@@ -88,12 +88,8 @@ export default jsxRenderer(({ children, frontmatter, title, entryName }) => {
         </div>
         <Footer />
       </body>
-      {/* {import.meta.env.PROD ? (
-        <script type="module" src="/static/assets/tocbot.js" />
-      ) : (
-        <script type="module" src="/app/assets/tocbot.ts" />
-      )} */}
-      <Script src="/app/assets/tocbot.ts" />
+      {/* 目次は記事ページでのみ使用する */}
+      {entryName && <Script src="/app/assets/tocbot.ts" />}
     </html>
   );
 });
