@@ -36,7 +36,10 @@ export const fetchOgp = async (url: string) => {
       const key = prop.replace("og:", "");
       if (key === "image:alt") ogp.imageAlt = v.getAttribute("content") || "";
       if (!isOgpKey(key)) return;
-      ogp[key] = v.getAttribute("content") || "";
+      const content = v.getAttribute("content") || "";
+      // ローカル環境のURLは本番で表示できないため除外
+      if (key === "image" && isLocalUrl(content)) return;
+      ogp[key] = content;
     });
 
     return ogp;
@@ -44,6 +47,20 @@ export const fetchOgp = async (url: string) => {
     return;
   }
 };
+
+function isLocalUrl(url: string) {
+  try {
+    const { hostname } = new URL(url);
+    return (
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname === "[::1]" ||
+      hostname.endsWith(".localhost")
+    );
+  } catch {
+    return false;
+  }
+}
 
 function isOgpKey(key: any): key is OgpKey {
   return (
