@@ -17,7 +17,15 @@ export const ArticleListItem = (props: Props) => {
             "flex items-center rounded-xl bg-[#f8f1d4] dark:bg-[#353535] p-4 shrink-0 max-h-20"
           }
         >
-          <img src={props.iconUrl} alt="article icon" class={"w-12 h-12"} />
+          <img
+            src={props.iconUrl}
+            alt="article icon"
+            class={"w-12 h-12"}
+            width={48}
+            height={48}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div class={"flex flex-col gap-2 dark:text-gray-100"}>
           <h2 class={"text-xl font-semibold hover:underline max-md:text-lg"}>

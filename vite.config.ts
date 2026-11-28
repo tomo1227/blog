@@ -8,6 +8,7 @@ import rehypeKatex from "rehype-katex";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import rehypeStringify from "rehype-stringify";
+import { rehypeDedupeStyles } from "./app/lib/rehypeDedupeStyles";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
@@ -76,6 +77,7 @@ export default defineConfig(({ mode }): UserConfig => {
           rehypeMermaid,
           rehypeStringify,
           [rehypePrettyCode, highlightOptions],
+          rehypeDedupeStyles,
         ],
       }),
       viteStaticCopy({

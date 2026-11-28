@@ -14,8 +14,8 @@ export const ArticleImage = async (props: Props) => {
           class={"object-contain max-h-[500px] max-w-full h-auto w-auto"}
           src={isFullUrl ? props.src : imageUrl}
           alt={props.alt}
-          width={"auto"}
-          height={"auto"}
+          loading="lazy"
+          decoding="async"
         />
       </a>
     </figure>

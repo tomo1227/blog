@@ -55,6 +55,8 @@ export default jsxRenderer(({ children, frontmatter, title, entryName }) => {
         <link rel="icon" href="/static/assets/favicon.ico" />
         <link rel="apple-touch-icon" href="/static/assets/apple-touch-icon.png" />
         <link rel="manifest" href="/static/assets/site.webmanifest" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin="anonymous" />
+        <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin="anonymous" />
       </head>
       {/* Google tag (gtag.js) */}
       <script
@@ -86,12 +88,8 @@ export default jsxRenderer(({ children, frontmatter, title, entryName }) => {
         </div>
         <Footer />
       </body>
-      {/* {import.meta.env.PROD ? (
-        <script type="module" src="/static/assets/tocbot.js" />
-      ) : (
-        <script type="module" src="/app/assets/tocbot.ts" />
-      )} */}
-      <Script src="/app/assets/tocbot.ts" />
+      {/* 目次は記事ページでのみ使用する */}
+      {entryName && <Script src="/app/assets/tocbot.ts" />}
     </html>
   );
 });
