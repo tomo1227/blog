@@ -11,6 +11,8 @@ export const Avatar = (props: Props) => {
         class="rounded-full w-full aspect-square object-cover object-[center_30%]"
         src={props.src}
         alt="アイコン画像"
+        loading="lazy"
+        decoding="async"
       />
     </a>
   );
