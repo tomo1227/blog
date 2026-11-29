@@ -7,16 +7,16 @@ export interface CacheKey {
 }
 
 interface CacheStore {
-  __shikishiHighlighterCache__?: Map<string, Promise<Highlighter>>;
+  __kagayakiHighlighterCache__?: Map<string, Promise<Highlighter>>;
 }
 
 const globalCache = globalThis as typeof globalThis & CacheStore;
 
 function getStore(): Map<string, Promise<Highlighter>> {
-  let store = globalCache.__shikishiHighlighterCache__;
+  let store = globalCache.__kagayakiHighlighterCache__;
   if (!store) {
     store = new Map<string, Promise<Highlighter>>();
-    globalCache.__shikishiHighlighterCache__ = store;
+    globalCache.__kagayakiHighlighterCache__ = store;
   }
   return store;
 }

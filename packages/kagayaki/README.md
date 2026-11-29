@@ -1,8 +1,8 @@
-# shikishi
+# kagayaki
 
 A modern, fast, and configurable [rehype](https://github.com/rehypejs/rehype) plugin for code syntax highlighting, powered by [Shiki](https://shiki.style). A drop-in reimagining of [rehype-pretty-code](https://rehype-pretty.pages.dev) — same familiar markup, cleaner API, fewer footguns.
 
-[![npm](https://img.shields.io/npm/v/shikishi)](https://www.npmjs.com/package/shikishi)
+[![npm](https://img.shields.io/npm/v/kagayaki)](https://www.npmjs.com/package/kagayaki)
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
 - **Zero-config dual themes** — pass `{ dark, light }` and get CSS-variable output that follows `prefers-color-scheme` or any class/dark-mode toggle.
@@ -15,11 +15,11 @@ A modern, fast, and configurable [rehype](https://github.com/rehypejs/rehype) pl
 
 ```bash
 # bun
-bun add shikishi
+bun add kagayaki
 # npm
-npm install shikishi
+npm install kagayaki
 # pnpm
-pnpm add shikishi
+pnpm add kagayaki
 ```
 
 Peer deps: `shiki ^1 || ^2 || ^3 || ^4`. `unified ^11` is optional — provide it yourself if you use `unified().use()` directly (MDX pipelines already have it).
@@ -27,10 +27,10 @@ Peer deps: `shiki ^1 || ^2 || ^3 || ^4`. `unified ^11` is optional — provide i
 ## Quick start
 
 ```ts
-import { rehypeShikishi } from "shikishi";
+import { rehypeKagayaki } from "kagayaki";
 
 await unified()
-  .use(rehypeShikishi, {
+  .use(rehypeKagayaki, {
     themes: { dark: "github-dark", light: "github-light" },
     copyButton: { visibility: "hover" },
   })
@@ -111,11 +111,11 @@ Theme colors are emitted as `--shiki-<key>` CSS variables on each `<pre>`. Style
 
 ### Migrating from rehype-pretty-code
 
-1. Swap the import: `rehypePrettyCode` → `rehypeShikishi`, default export → named export.
+1. Swap the import: `rehypePrettyCode` → `rehypeKagayaki`, default export → named export.
 2. `theme: "github-dark"` → `themes: "github-dark"`; `theme: { dark, light }` → `themes: { dark, light }` (keys drive the CSS-variable suffixes).
 3. `keepBackground`, `onVisitLine`, `onVisitHighlightedLine`, `onVisitHighlightedChars`, `transformers` carry over as-is.
 4. Everything emitted under `data-rehype-pretty-code-*` / `data-line` / `data-highlighted-line` is unchanged, so your existing CSS keeps working.
-5. Delete the "style tag repeated 30 times in a page" workaround — shikishi deduplicates the copy-button style automatically.
+5. Delete the "style tag repeated 30 times in a page" workaround — kagayaki deduplicates the copy-button style automatically.
 
 ### Improvements over rehype-pretty-code
 
@@ -123,7 +123,7 @@ Theme colors are emitted as `--shiki-<key>` CSS variables on each `<pre>`. Style
 - Copy-button `<style>` is emitted once per document instead of per code block.
 - Escapes work mid-string (`` `x\{:js}` ``), not only at the start.
 - `{:lang}` inline highlighting and `{:string}` scope tokens are first-class, with plain-text fallback instead of a crash when a language fails to load.
-- Named export only (`rehypeShikishi`) — no default-export ambiguity across CJS/ESM.
+- Named export only (`rehypeKagayaki`) — no default-export ambiguity across CJS/ESM.
 
 ## License
 

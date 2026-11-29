@@ -1,12 +1,12 @@
 /**
- * Typed end-to-end tests for the shikishi rehype plugin.
+ * Typed end-to-end tests for the kagayaki rehype plugin.
  * Covers block pipeline, inline pipeline, meta features, copy button, and cache.
  */
 import { beforeEach, describe, expect, test } from "bun:test";
 import type { Element } from "hast";
 import { unified } from "unified";
 import { clearHighlighterCache, createCachedHighlighter } from "../src/cache.js";
-import { rehypeShikishi } from "../src/index.js";
+import { rehypeKagayaki } from "../src/index.js";
 import type { InlineHighlightContext } from "../src/inline.js";
 import { transformInlineCode } from "../src/inline.js";
 
@@ -36,7 +36,7 @@ async function runBlock(
   value: string,
   options: Record<string, unknown> = {},
 ) {
-  const proc = unified().use(rehypeShikishi, options as never);
+  const proc = unified().use(rehypeKagayaki, options as never);
   const tree = { type: "root", children: [preCode(lang, meta, value)] } as never;
   const out = (await proc.run(tree)) as { children: Element[] };
   return out.children[0] as Element;
@@ -69,7 +69,7 @@ function dataOf(node: Element["properties"]): Record<string, string> {
 
 const DEFAULT = { themes: { dark: "github-dark" } };
 
-describe("shikishi block", () => {
+describe("kagayaki block", () => {
   beforeEach(() => clearHighlighterCache());
 
   test("wraps code in figure > pre > code with dataLanguage/dataTheme and grid style", async () => {
@@ -125,7 +125,7 @@ describe("shikishi block", () => {
   });
 
   test("math blocks are skipped", async () => {
-    const proc = unified().use(rehypeShikishi, DEFAULT as never);
+    const proc = unified().use(rehypeKagayaki, DEFAULT as never);
     const tree = {
       type: "root",
       children: [
@@ -149,7 +149,7 @@ describe("shikishi block", () => {
   });
 });
 
-describe("shikishi meta", () => {
+describe("kagayaki meta", () => {
   beforeEach(() => clearHighlighterCache());
 
   test("title renders figcaption before pre", async () => {
@@ -181,7 +181,7 @@ describe("shikishi meta", () => {
   });
 
   test("metastring property is used when dataMeta is absent", async () => {
-    const proc = unified().use(rehypeShikishi, DEFAULT as never);
+    const proc = unified().use(rehypeKagayaki, DEFAULT as never);
     const tree = {
       type: "root",
       children: [
@@ -333,12 +333,12 @@ describe("shikishi meta", () => {
   });
 });
 
-describe("shikishi copyButton", () => {
+describe("kagayaki copyButton", () => {
   beforeEach(() => clearHighlighterCache());
 
   test("appends button to code and injects style once across blocks", async () => {
     const proc = unified().use(
-      rehypeShikishi,
+      rehypeKagayaki,
       { ...DEFAULT, copyButton: { visibility: "always", feedbackDuration: 1500 } } as never,
     );
     const tree = {
@@ -373,7 +373,7 @@ describe("shikishi copyButton", () => {
   });
 });
 
-describe("shikishi cache", () => {
+describe("kagayaki cache", () => {
   test("same themes reuse the same highlighter promise", async () => {
     clearHighlighterCache();
     const a = createCachedHighlighter({ dark: "github-dark" });
@@ -393,11 +393,11 @@ describe("shikishi cache", () => {
   });
 });
 
-describe("shikishi inline", () => {
+describe("kagayaki inline", () => {
   beforeEach(() => clearHighlighterCache());
 
   function inlineProc(options: Record<string, unknown>) {
-    return unified().use(rehypeShikishi, options as never);
+    return unified().use(rehypeKagayaki, options as never);
   }
 
   async function runInline(value: string, options: Record<string, unknown> = DEFAULT) {
@@ -487,7 +487,7 @@ describe("shikishi inline", () => {
   });
 
   test("pre properties carry no parsed meta junk", async () => {
-    const proc = unified().use(rehypeShikishi, DEFAULT as never);
+    const proc = unified().use(rehypeKagayaki, DEFAULT as never);
     const tree = {
       type: "root",
       children: [

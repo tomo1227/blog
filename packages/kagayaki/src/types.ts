@@ -52,7 +52,7 @@ export interface MetaOptions {
   chars?: CharsSpec[];
 }
 
-export interface ShikishiOptions {
+export interface KagayakiOptions {
   /** Shiki theme(s). A string means a single (dark) theme; an object maps custom keys to theme names. */
   themes: ThemeInput;
   /** Language used when a code block has no `language-*` class. Default "plaintext". */

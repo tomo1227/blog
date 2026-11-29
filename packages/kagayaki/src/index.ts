@@ -4,7 +4,7 @@ import { createCachedHighlighter, ensureLanguage } from "./cache.js";
 import { parseMeta } from "./meta.js";
 import { transformInlineCode } from "./inline.js";
 import { createCopyButton, createCopyButtonStyle } from "./copyButton.js";
-import type { CharsSpec, LineSpec, ShikishiOptions, ThemeInput } from "./types.js";
+import type { CharsSpec, LineSpec, KagayakiOptions, ThemeInput } from "./types.js";
 
 type HastParent = Root | Element;
 
@@ -128,10 +128,10 @@ function stripTrailingNewline(children: ElementContent[]): ElementContent[] {
   return out;
 }
 
-export const rehypeShikishi: Plugin<[ShikishiOptions?], Root> = function rehypeShikishiPlugin(
+export const rehypeKagayaki: Plugin<[KagayakiOptions?], Root> = function rehypeKagayakiPlugin(
   userOptions,
 ) {
-  const options = userOptions ?? ({} as ShikishiOptions);
+  const options = userOptions ?? ({} as KagayakiOptions);
   const {
     themes,
     defaultLang = "plaintext",
@@ -377,7 +377,7 @@ export const rehypeShikishi: Plugin<[ShikishiOptions?], Root> = function rehypeS
 function highlightChars(
   code: Element,
   spec: CharsSpec,
-  onVisitHighlightedChars: ShikishiOptions["onVisitHighlightedChars"],
+  onVisitHighlightedChars: KagayakiOptions["onVisitHighlightedChars"],
 ): void {
   if (!spec.pattern) return;
   const source = getElementText(code);

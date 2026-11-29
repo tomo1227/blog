@@ -1,5 +1,5 @@
 {
-  "name": "shikishi",
+  "name": "kagayaki",
   "version": "0.1.0",
   "description": "A modern, fast, and configurable rehype plugin for code syntax highlighting, powered by Shiki. A drop-in reimagining of rehype-pretty-code.",
   "keywords": [
@@ -17,7 +17,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/tomo1227/blog.git",
-    "directory": "packages/shikishi"
+    "directory": "packages/kagayaki"
   },
   "type": "module",
   "sideEffects": false,

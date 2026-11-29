@@ -3,7 +3,7 @@ import mdx from "@mdx-js/rollup";
 import tailwindcss from "@tailwindcss/vite";
 import honox from "honox/vite";
 import rehypeKatex from "rehype-katex";
-import { rehypeShikishi } from "shikishi";
+import { rehypeKagayaki } from "kagayaki";
 import { transformerNotationDiff } from "@shikijs/transformers";
 import rehypeSlug from "rehype-slug";
 import rehypeStringify from "rehype-stringify";
@@ -72,7 +72,7 @@ export default defineConfig(({ mode }): UserConfig => {
           rehypeKatex,
           rehypeMermaid,
           rehypeStringify,
-          [rehypeShikishi, highlightOptions],
+          [rehypeKagayaki, highlightOptions],
         ],
       }),
     ],

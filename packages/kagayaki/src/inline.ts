@@ -1,5 +1,5 @@
 import type { Element, ElementContent, Root } from "hast";
-import type { ShikishiOptions } from "./types.js";
+import type { KagayakiOptions } from "./types.js";
 
 export const INLINE_LANG_RE = /\{:([a-zA-Z][\w.-]*)\}$/;
 export const SCOPE_RE = /^\{\.?([\w.-]+)\}$/;
