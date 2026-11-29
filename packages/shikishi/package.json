@@ -1,0 +1,65 @@
+{
+  "name": "shikishi",
+  "version": "0.1.0",
+  "description": "A modern, fast, and configurable rehype plugin for code syntax highlighting, powered by Shiki. A drop-in reimagining of rehype-pretty-code.",
+  "keywords": [
+    "rehype",
+    "rehype-plugin",
+    "shiki",
+    "syntax-highlighting",
+    "code-block",
+    "unified",
+    "mdx",
+    "markdown"
+  ],
+  "license": "MIT",
+  "author": "Tomoki Ota",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tomo1227/blog.git",
+    "directory": "packages/shikishi"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfigs/build.json",
+    "check": "tsc -p tsconfigs/check.json",
+    "test": "bun test",
+    "prepublishOnly": "bun run build && bun run test"
+  },
+  "peerDependencies": {
+    "shiki": "^1.0.0 || ^2.0.0 || ^3.0.0 || ^4.0.0",
+    "unified": "^11.0.0"
+  },
+  "devDependencies": {
+    "@types/hast": "^3.0.4",
+    "@types/mdast": "^4.0.4",
+    "shiki": "^4.0.0",
+    "typescript": "^5.6.0",
+    "unified": "^11.0.5",
+    "@types/bun": "^1.2.0"
+  },
+  "peerDependenciesMeta": {
+    "unified": {
+      "optional": true
+    }
+  }
+}
