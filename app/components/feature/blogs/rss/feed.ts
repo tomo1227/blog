@@ -1,16 +1,18 @@
 import { Feed } from "feed";
 import { getPosts } from "../sorts";
-import { DEV_BLOG_URL } from "../../../../constants";
-import { formattedDate } from "../date";
+import { BLOG_TITLE, DEV_BLOG_URL } from "../../../../constants";
 
 export default async function generatedRssFeed() {
   const posts = getPosts();
 
   const baseUrl = DEV_BLOG_URL;
-  const date = new Date();
+  const latestPost = posts[0];
+  const date = latestPost
+    ? new Date(latestPost.frontmatter.createdDate)
+    : new Date();
 
   const feed = new Feed({
-    title: DEV_BLOG_URL,
+    title: BLOG_TITLE,
     description: "Tomoki Otaのテックブログ",
     id: DEV_BLOG_URL,
     link: baseUrl,
@@ -24,10 +26,11 @@ export default async function generatedRssFeed() {
 
   posts.forEach((post) => {
     feed.addItem({
-      id: `${DEV_BLOG_URL}/posts/${post.entryName}/`,
+      id: `${DEV_BLOG_URL}/posts/${post.entryName}`,
       title: post.frontmatter.title,
-      link: `${DEV_BLOG_URL}/posts/${post.entryName}/`,
-      date: new Date(formattedDate(post.frontmatter.createdDate)),
+      description: post.frontmatter.description,
+      link: `${DEV_BLOG_URL}/posts/${post.entryName}`,
+      date: new Date(post.frontmatter.createdDate),
     });
   });
   return feed.rss2();
