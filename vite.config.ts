@@ -80,14 +80,6 @@ export default defineConfig(({ mode }): UserConfig => {
           rehypeDedupeStyles,
         ],
       }),
-      viteStaticCopy({
-        targets: [
-          {
-            src: "app/sitemap.xml",
-            dest: ".",
-          },
-        ],
-      }),
     ],
     ssr: {
       target: "node" as SSRTarget,

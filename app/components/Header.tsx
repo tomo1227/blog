@@ -83,7 +83,7 @@ export const Header = (props: Props) => {
           </button>
         </a>
         <a
-          href={import.meta.env.PROD ? "/rss.txt" : "/rss"}
+          href={import.meta.env.PROD ? "/rss.xml" : "/rss"}
           target="_blank"
           rel="noopener noreferrer"
         >

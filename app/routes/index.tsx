@@ -12,6 +12,7 @@ export default createRoute((c) => {
 
   return c.render(
     <div class={"mt-6 flex flex-col gap-12"}>
+      <h1 class="sr-only">記事一覧</h1>
       {posts.map((post) => (
         <Fragment key={post.entryName}>
           <ArticleListItem

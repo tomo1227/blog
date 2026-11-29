@@ -7,6 +7,26 @@ import ThemeButton from "../islands/ThemeButton";
 import { getTags } from "../components/feature/blogs/sorts";
 import SideBar from "../islands/SideBar";
 
+const DEFAULT_DESCRIPTION =
+  "フロントエンドからバックエンドまで日々の開発で得た知見や最新の技術トレンドを発信します。";
+
+const blogPostingJsonLd = (params: {
+  headline: string;
+  description: string;
+  datePublished: string;
+  url: string;
+  imageUrl: string;
+}) =>
+  JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: params.headline,
+    description: params.description,
+    datePublished: params.datePublished,
+    author: { "@type": "Person", name: "Tomoki Ota" },
+    image: params.imageUrl,
+    mainEntityOfPage: params.url,
+  });
 
 export default jsxRenderer(({ children, frontmatter, title, entryName }) => {
   const blogName = "Tomoki Ota's Blog"
@@ -17,6 +37,9 @@ export default jsxRenderer(({ children, frontmatter, title, entryName }) => {
   const currentPath = useRequestContext().req.path;
   const baseUrl = "https://pathy.jp";
   const currentUrl = baseUrl + currentPath;
+  const description = frontmatter?.description ?? DEFAULT_DESCRIPTION;
+  const isPostPage = Boolean(title && entryName);
+  const rssPath = import.meta.env.PROD ? "/rss.xml" : "/rss";
 
   return (
     <html lang="ja">
@@ -24,11 +47,17 @@ export default jsxRenderer(({ children, frontmatter, title, entryName }) => {
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="google-site-verification" content="RZUgeeUBHVqNBaiUqj1H5xvc2feSikztj86Nh2KU-C8" />
-        <meta name="description" content={frontmatter?.description ?? "フロントエンドからバックエンドまで日々の開発で得た知見や最新の技術トレンドを発信します。"} />
+        <meta name="description" content={description} />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={blogName}
+          href={`${baseUrl}${rssPath}`}
+        />
         <meta property="og:url" content={currentUrl} />
         <meta property="og:type" content="article" />
         <meta property="og:title" content={ogpTitle} />
-        <meta property="og:description" content={frontmatter?.description ?? "フロントエンドからバックエンドまで日々の開発で得た知見や最新の技術トレンドを発信します。"} />
+        <meta property="og:description" content={description} />
         <meta property="og:site_name" content={blogName} />
         <meta
           property="og:image"
@@ -38,13 +67,27 @@ export default jsxRenderer(({ children, frontmatter, title, entryName }) => {
         <meta name="twitter:site" content="@tomomon1227" />
         <meta name="twitter:creator" content="@tomomon1227" />
         <meta name="twitter:title" content={ogpTitle} />
-        <meta name="twitter:description" content={frontmatter?.description ?? "フロントエンドからバックエンドまで日々の開発で得た知見や最新の技術トレンドを発信します。"} />
+        <meta name="twitter:description" content={description} />
         <meta
           name="twitter:image"
           content={`${baseUrl}/${twitterCardPath}`}
         />
         <link rel="canonical" href={currentUrl} />
         {<title>{frontmatter?.title ?? "Tomoki Ota's Blog"}</title>}
+        {isPostPage && frontmatter && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: blogPostingJsonLd({
+                headline: frontmatter.title,
+                description,
+                datePublished: frontmatter.createdDate,
+                url: currentUrl,
+                imageUrl: `${baseUrl}/static/assets/img/ogp/${entryName}.png`,
+              }),
+            }}
+          />
+        )}
         <Script src="/app/assets/theme.ts" />
         <Script src="/app/client.ts" />
         <Style />
