@@ -22,9 +22,12 @@ const DEFAULTS: Required<CopyButtonOptions> = {
   copiedLabel: "Copied!",
 };
 
-const WHITESPACE_RE = /\s*\n\s*/g;
-
-const trim = (css: string): string => css.replaceAll(WHITESPACE_RE, "").trim();
+const trim = (css: string): string =>
+  css
+    .split("\n")
+    .map((line) => line.trim())
+    .join("")
+    .trim();
 
 function buttonStyle(o: Required<CopyButtonOptions>): string {
   let css = `
