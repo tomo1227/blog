@@ -26,7 +26,7 @@
         "feed": "^6.0.0",
         "install": "^0.13.0",
         "jsdom": "^30.1.1",
-        "kagayaki": "workspace:*",
+        "kagayaki": "^0.1.0",
         "postcss": "^8.5.28",
         "prompts": "^2.4.2",
         "rehype-highlight": "^7.0.2",
@@ -50,25 +50,6 @@
         "vite-plugin-static-copy": "^4.1.1",
         "wrangler": "^4.98.0",
       },
-    },
-    "packages/kagayaki": {
-      "name": "kagayaki",
-      "version": "0.1.0",
-      "devDependencies": {
-        "@types/bun": "^1.2.0",
-        "@types/hast": "^3.0.4",
-        "@types/mdast": "^4.0.4",
-        "shiki": "^4.0.0",
-        "typescript": "^5.6.0",
-        "unified": "^11.0.5",
-      },
-      "peerDependencies": {
-        "shiki": "^1.0.0 || ^2.0.0 || ^3.0.0 || ^4.0.0",
-        "unified": "^11.0.0",
-      },
-      "optionalPeers": [
-        "unified",
-      ],
     },
   },
   "packages": {
@@ -1104,7 +1085,7 @@
 
     "jws": ["jws@4.0.1", "", { "dependencies": { "jwa": "^2.0.1", "safe-buffer": "^5.0.1" } }, "sha512-EKI/M/yqPncGUUh44xz0PxSidXFr/+r0pA70+gIYhjv+et7yxM+s29Y+VGDkovRofQem0fs7Uvf4+YmAdyRduA=="],
 
-    "kagayaki": ["kagayaki@workspace:packages/kagayaki"],
+    "kagayaki": ["kagayaki@0.1.0", "", { "peerDependencies": { "shiki": "^1.0.0 || ^2.0.0 || ^3.0.0 || ^4.0.0", "unified": "^11.0.0" }, "optionalPeers": ["unified"] }, "sha512-ODcAtKYlOjGUEo0IrezwyPEjIKzE1cie1KWNH70f+0rIAasP/lOLU5PkmaVP/6CVvIdzr/LFdJ7zEBrwzxRS4Q=="],
 
     "katex": ["katex@0.16.47", "", { "dependencies": { "commander": "^8.3.0" }, "bin": { "katex": "cli.js" } }, "sha512-Eeo8Ys1doU1z+x8AZsPpQu+p/QcZBI5PeOo7QGQdy2x2m0MU/hYagBbGOmXwr5KVbEfVuWv9LpnQWeehogurjg=="],
 
@@ -1833,8 +1814,6 @@
     "readdirp/picomatch": ["picomatch@2.3.2", "", {}, "sha512-V7+vQEJ06Z+c5tSye8S+nHUfI51xoXIXjHQ99cQtKUkQqqO1kO/KCJUfZXuB47h/YBlDhah2H3hdUGXn8ie0oA=="],
 
     "rehype-highlight/unist-util-visit": ["unist-util-visit@5.1.0", "", { "dependencies": { "@types/unist": "^3.0.0", "unist-util-is": "^6.0.0", "unist-util-visit-parents": "^6.0.0" } }, "sha512-m+vIdyeCOpdr/QeQCu2EzxX/ohgS8KbnPDgFni4dQsfSCtpz8UqDyY5GjRru8PDKuYn7Fq19j1CQ+nJSsGKOzg=="],
-
-    "rehype-pretty-code/unist-util-visit": ["unist-util-visit@5.1.0", "", { "dependencies": { "@types/unist": "^3.0.0", "unist-util-is": "^6.0.0", "unist-util-visit-parents": "^6.0.0" } }, "sha512-m+vIdyeCOpdr/QeQCu2EzxX/ohgS8KbnPDgFni4dQsfSCtpz8UqDyY5GjRru8PDKuYn7Fq19j1CQ+nJSsGKOzg=="],
 
     "rehype-slug/unist-util-visit": ["unist-util-visit@5.1.0", "", { "dependencies": { "@types/unist": "^3.0.0", "unist-util-is": "^6.0.0", "unist-util-visit-parents": "^6.0.0" } }, "sha512-m+vIdyeCOpdr/QeQCu2EzxX/ohgS8KbnPDgFni4dQsfSCtpz8UqDyY5GjRru8PDKuYn7Fq19j1CQ+nJSsGKOzg=="],
 

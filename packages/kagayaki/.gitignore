@@ -1,9 +1,0 @@
-# dependencies
-node_modules/
-
-# build output
-dist/
-*.tsbuildinfo
-
-# caches
-.cache/
