@@ -10,36 +10,38 @@ type Props = {
 };
 export const ArticleListItem = (props: Props) => {
   return (
-    <a href={`/posts/${props.entryName}`}>
-      <div class={"flex gap-6 items-center"}>
-        <div
-          class={
-            "flex items-center rounded-xl bg-[#f8f1d4] dark:bg-[#353535] p-4 shrink-0 max-h-20"
-          }
-        >
-          <img
-            src={props.iconUrl}
-            alt="article icon"
-            class={"w-12 h-12"}
-            width={48}
-            height={48}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class={"flex flex-col gap-2 dark:text-gray-100"}>
-          <h2 class={"text-xl font-semibold hover:underline max-md:text-lg"}>
+    <article class="group">
+      <a
+        href={`/posts/${props.entryName}`}
+        class="group block border-b border-rule pb-12 transition-colors duration-300 hover:border-seal focus-visible:border-seal no-underline"
+      >
+        <div class="flex items-baseline gap-4 max-md:flex-col max-md:gap-1">
+          <time
+            class="shrink-0 text-sm tabular-nums text-ink-muted"
+            datetime={props.createdDate}
+          >
+            {formattedDate(props.createdDate)}
+          </time>
+          <h2 class="font-display text-xl font-bold leading-snug text-ink-strong transition-colors duration-300 group-hover:text-seal max-md:text-lg">
             {props.title}
           </h2>
-          <div>
-            <time
-              class={"text-gray-500 dark:text-gray-400 text-sm max-md:text-xs"}
-            >
-              {formattedDate(props.createdDate)}
-            </time>
-          </div>
         </div>
-      </div>
-    </a>
+        <p class="mt-3 max-w-prose text-[15px] leading-7 text-ink-muted max-md:text-sm max-md:leading-6">
+          {props.description}
+        </p>
+        {props.tags.length > 0 && (
+          <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+            {props.tags.map((tag) => (
+              <span
+                key={tag}
+                class="text-xs text-ink-muted underline decoration-rule-strong underline-offset-4"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+      </a>
+    </article>
   );
 };

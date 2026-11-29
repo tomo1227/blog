@@ -25,7 +25,7 @@
 }
 
 .toc-link::before {
-  background-color: #333;
+  background-color: var(--color-rule-strong);
 }
 
 @media (max-width: 1330px) {
@@ -39,7 +39,7 @@
 }
 
 .toc-link {
-  @apply text-gray-500 font-medium no-underline transition-colors duration-200 rounded-md inline-block w-full py-1.5 pl-2;
+  @apply text-ink-muted font-medium no-underline transition-colors duration-200 rounded-none inline-block w-full py-1.5 pl-2 border-l-2 border-l-transparent;
 }
 
 .is-collapsible .toc-link {
@@ -47,23 +47,15 @@
 }
 
 .toc-link:hover {
-  @apply text-yellow-200 bg-gray-500;
+  @apply text-seal bg-transparent;
 }
 
 .toc-list-item {
-  @apply list-none w-full rounded-md py-0 my-0;
+  @apply list-none w-full rounded-none py-0 my-0;
 }
 
-html:not(.dark) .is-active-link {
-  @apply text-amber-300 bg-gray-500 font-bold;
-}
-
-html.dark .is-active-link {
-  @apply text-amber-300 bg-gray-500 font-bold;
-}
-
-.is-active-link{
-  font-weight:700
+.is-active-link {
+  @apply text-ink-strong font-bold border-l-seal;
 }
 
 .toc{

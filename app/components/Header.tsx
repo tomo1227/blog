@@ -5,31 +5,45 @@ type Props = {
 };
 export const Header = (props: Props) => {
   return (
-    <header
-      class={
-        "text-center border-b px-4 mx-2 border-gray-300 max-md:px-2 dark:border-gray-500 w-full h-16 tracking-widest dark:text-gray-100 flex justify-between items-center max-md:flex-col max-md:h-auto"
-      }
-    >
-      <a href="/" class="flex items-center max-md:justify-center max-md:w-full">
-        <h2 class="font-semibold text-center text-2xl max-md:text-xl max-md:py-2">
-          Tomoki Ota's Blog
-        </h2>
-      </a>
-      {/* <div class="flex justify-center max-md:justify-end max-md:w-full"> */}
-      <div class="flex justify-center">
-        <div class="mr-2">{props.children}</div>
+    <header class="w-full border-b border-rule-strong px-6 max-md:px-4">
+      <div class="mx-auto flex w-full max-w-5xl items-center justify-between py-6 max-md:flex-col max-md:gap-3 max-md:py-4">
+        <a href="/" class="flex items-center gap-3 no-underline max-md:justify-center">
+          <span aria-hidden="true" class="h-3 w-3 shrink-0 bg-seal"></span>
+          <h2 class="font-display text-2xl font-bold tracking-wide text-ink-strong max-md:text-xl">
+            Tomoki Ota's Blog
+          </h2>
+        </a>
+        <div class="flex items-center gap-1">
+          <a href="/search" aria-label="検索" class="no-underline">
+            <button
+              class="flex h-11 w-11 items-center justify-center rounded-full text-ink-muted transition-colors hover:text-ink-strong"
+              type="button"
+            >
+              <svg
+                class="fill-current"
+                width="20"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <title>検索アイコン</title>
+                <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+              </svg>
+            </button>
+          </a>
+          <nav aria-label="外部リンク" class="flex items-center gap-1">
+          {props.children}
         <a
           href="https://www.instagram.com/tomomon1227"
           target="_blank"
           rel="noopener noreferrer"
         >
           <button
-            class="dark:text-white  h-10 w-10 flex justify-center rounded-xl transition-opacity hover:opacity-70 items-center"
+            class="flex h-11 w-11 items-center justify-center rounded-full text-ink-muted transition-colors hover:text-ink-strong"
             type="button"
           >
             <svg
-              class="dark:stroke-white dark:fill-white"
-              width="35"
+              class="fill-current"
+              width="22"
               viewBox="0 0 24 24"
               xmlns="http://www.w3.org/2000/svg"
               data-name="Layer 1"
@@ -45,12 +59,12 @@ export const Header = (props: Props) => {
           rel="noopener noreferrer"
         >
           <button
-            class="dark:text-white  h-10 w-10 flex justify-center rounded-xl transition-opacity hover:opacity-70 items-center"
+            class="flex h-11 w-11 items-center justify-center rounded-full text-ink-muted transition-colors hover:text-ink-strong"
             type="button"
           >
             <svg
-              class="dark:stroke-white dark:fill-white"
-              width="31"
+              class="fill-current"
+              width="20"
               viewBox="0 0 24 24"
               xmlns="http://www.w3.org/2000/svg"
             >
@@ -67,14 +81,14 @@ export const Header = (props: Props) => {
           rel="noopener noreferrer"
         >
           <button
-            class="dark:text-white h-10 w-10 flex justify-center rounded-xl transition-opacity hover:opacity-70 items-center"
+            class="flex h-11 w-11 items-center justify-center rounded-full text-ink-muted transition-colors hover:text-ink-strong"
             type="button"
           >
             <svg
-              class="dark:stroke-white dark:fill-white"
+              class="fill-current"
               focusable="false"
               viewBox="0 0 24 25"
-              width="30"
+              width="22"
               data-testid="GitHubIcon"
             >
               <title>github account link</title>
@@ -88,13 +102,12 @@ export const Header = (props: Props) => {
           rel="noopener noreferrer"
         >
           <button
-            class="dark:text-white h-10 w-10 flex justify-center rounded-xl transition-opacity hover:opacity-70 items-center"
+            class="flex h-11 w-11 items-center justify-center rounded-full text-ink-muted transition-colors hover:text-ink-strong"
             type="button"
           >
             <svg
-              class="dark:stroke-white dark:fill-white"
-              fill="#000000"
-              width="34"
+              class="fill-current"
+              width="20"
               viewBox="0 0 512 512"
               xmlns="http://www.w3.org/2000/svg"
             >
@@ -103,6 +116,8 @@ export const Header = (props: Props) => {
             </svg>
           </button>
         </a>
+        </nav>
+        </div>
       </div>
     </header>
   );

@@ -1,24 +1,20 @@
 .markdown .accordion {
-    @apply border-2 border-gray-700 dark:border-gray-300 rounded-lg overflow-hidden;
+  @apply border border-rule rounded-none overflow-hidden;
 }
 
 .markdown .accordion-header {
-    @apply p-2 bg-gray-300 dark:bg-gray-700 cursor-pointer;
-    border-bottom: none; /* デフォルトではボーダーなし */
+  @apply bg-paper-2 px-4 py-3 text-ink cursor-pointer transition-colors;
+  border-bottom: none;
 }
 
 .markdown .accordion[open] .accordion-header {
-    @apply border-b-2 border-gray-700 bg-gray-300 dark:border-gray-300 dark:bg-gray-700;
+  @apply border-b border-rule bg-paper-2;
 }
 
 .markdown .accordion-content {
-    @apply p-2 bg-gray-200 dark:bg-slate-800;
-}
-
-.markdown .accordion-header {
-    @apply p-2
+  @apply p-4 bg-paper;
 }
 
 .markdown .accordion-header:hover {
-@apply text-fuchsia-700 dark:text-fuchsia-300
+  @apply text-seal;
 }

@@ -4,13 +4,10 @@ import { Link, Script } from "honox/server";
 import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
 import ThemeButton from "../islands/ThemeButton";
-import { getTags } from "../components/feature/blogs/sorts";
-import SideBar from "../islands/SideBar";
 
 
 export default jsxRenderer(({ children, frontmatter, title, entryName }) => {
   const blogName = "Tomoki Ota's Blog"
-  const tags = getTags();
   const ogpTitle = title ? `${title} - ${blogName}` : blogName;
   const ogpPath = title ? `static/assets/img/ogp/${entryName}.png` : "static/assets/img/ogp/ogp.png";
   const twitterCardPath = title ? `static/assets/img/twitterCard/${entryName}.png` : "static/assets/img/twitterCard/twitterCard.png";
@@ -44,6 +41,12 @@ export default jsxRenderer(({ children, frontmatter, title, entryName }) => {
           content={`${baseUrl}/${twitterCardPath}`}
         />
         <link rel="canonical" href={currentUrl} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap"
+        />
         {<title>{frontmatter?.title ?? "Tomoki Ota's Blog"}</title>}
         <Script src="/app/assets/theme.ts" />
         <Script src="/app/client.ts" />
@@ -75,13 +78,12 @@ export default jsxRenderer(({ children, frontmatter, title, entryName }) => {
           `,
         }}
       />
-      <body class="flex flex-col items-center mb-2 bg-[#fbf9f2] dark:bg-zinc-800 mx-2 min-h-screen">
+      <body class="mx-2 flex min-h-screen flex-col items-center bg-paper text-ink max-md:mx-0">
         <Header>
           <ThemeButton />
         </Header>
-        <div id="main-contents" class="flex flex-row">
-          <SideBar tags={tags}></SideBar>
-          <main id="main-body" class="max-w-[780px] w-screen px-6 mt-6 grow">
+        <div id="main-contents" class="flex w-full flex-row justify-center">
+          <main id="main-body" class="mt-10 w-full max-w-3xl grow px-6 max-md:mt-6 max-md:px-5">
             <div id="toc"></div>
             <article>{children}</article>
           </main>

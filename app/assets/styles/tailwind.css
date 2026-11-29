@@ -6,35 +6,86 @@
 @import "tailwindcss" source("../../../app");
 /* @config "../../../tailwind.config.js"; */
 @custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * The Journal — design tokens
+ * 紙 (paper) / 墨 (ink) / 朱肉 (seal)
+ * Cool paper, warm-black ink, one cinnabar accent.
+ */
+:root {
+  --paper: #fafafa;
+  --paper-2: #f4f4f2;
+  --ink: #18181b;
+  --ink-strong: #09090b;
+  --ink-muted: #52525b;
+  --rule: #e5e5e5;
+  --rule-strong: #d4d4d8;
+  --seal: #c2452d;
+  --seal-soft: rgba(194, 69, 45, 0.08);
+}
+
+.dark {
+  --paper: #17171a;
+  --paper-2: #1e1e22;
+  --ink: #e4e4e2;
+  --ink-strong: #fafafa;
+  --ink-muted: #a1a1aa;
+  --rule: #2a2a30;
+  --rule-strong: #3f3f46;
+  --seal: #e8776b;
+  --seal-soft: rgba(232, 119, 107, 0.12);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink-muted: var(--ink-muted);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-seal: var(--seal);
+  --color-seal-soft: var(--seal-soft);
+  --font-display: "Noto Serif JP", "Yu Mincho", serif;
+  --font-body: "Noto Sans JP", sans-serif;
+}
+
 html {
-  @apply text-slate-800;
+  @apply font-body text-ink antialiased;
+  font-feature-settings: "palt";
+  background-color: var(--paper);
 }
 
 body {
-  @apply dark:text-gray-100;
+  @apply font-body text-ink;
+  background-color: var(--paper);
+}
+
+::selection {
+  background: var(--seal-soft);
+  color: var(--ink-strong);
+}
+
+:focus-visible {
+  outline: 2px solid var(--seal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media screen and (max-width: 1170px) {
-  #main-body{
+  #main-body {
     @apply m-0;
   }
-  
+
   #main-contents {
     @apply flex-col;
-  }
-
-  #side-tag-bar {
-    @apply max-w-[780px] w-screen px-6;
-    position: static;
-    margin: 0 auto; /* 中央寄せ */
-    width: 100%;
-    padding: 1rem; /* スペース追加 */
-    order: -1; /* 最初に移動 */
-  }
-
-  #side-tag-bar nav ul {
-    justify-content: center;
-    display: flex;
-    @apply m-0;
   }
 }

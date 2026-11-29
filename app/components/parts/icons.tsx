@@ -1,6 +1,6 @@
 export const GithubIcon = () => (
   <svg
-    class="dark:stroke-white dark:fill-white"
+    class="fill-current"
     height={20}
     viewBox="0 0 40 40"
     xmlns="http://www.w3.org/2000/svg"
@@ -15,7 +15,7 @@ type XIconProps = {
 };
 export const XIcon = (props: XIconProps) => (
   <svg
-    class={"dark:stroke-white dark:fill-white stroke-black fill-black"}
+    class={"fill-current"}
     height={props.size ?? 18}
     viewBox="0 0 31 32"
     fill="none"
@@ -45,7 +45,7 @@ type HomeIconProps = {
 };
 export const HomeIcon = (props: HomeIconProps) => (
   <svg
-    class="dark:stroke-white stroke-black"
+    class="stroke-current"
     height={props.size ?? 23}
     viewBox="0 0 40 40"
     fill="none"
@@ -63,7 +63,7 @@ export const HomeIcon = (props: HomeIconProps) => (
 
 export const QiitaIcon = () => (
   <svg
-    class="dark:stroke-white dark:fill-white"
+    class="fill-current"
     height="45"
     width="48"
     viewBox="0 0 24 24"
@@ -76,7 +76,7 @@ export const QiitaIcon = () => (
 
 export const SpeakerDeckIcon = () => (
   <svg
-    class="dark:stroke-white dark:fill-white"
+    class="fill-current"
     xmlns="http://www.w3.org/2000/svg"
     height="29"
     width="30"

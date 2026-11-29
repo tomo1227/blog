@@ -1,7 +1,7 @@
 @import "tailwindcss" source("../../../app");
 
 .markdown {
-  @apply dark:text-gray-100 break-words box-border tracking-wide;
+  @apply text-ink break-words box-border tracking-wide;
 }
 
 .markdown > * + * {
@@ -29,7 +29,7 @@
 }
 
 .markdown p {
-  @apply text-base leading-7 my-4 max-sm:text-xs;
+  @apply text-base leading-7 my-4 max-sm:text-sm;
 }
 
 .markdown blockquote > p {
@@ -37,52 +37,43 @@
 }
 
 .markdown h1 {
-  @apply leading-tight text-3xl mb-0 mt-6 pb-2 font-bold;
+  @apply font-display text-3xl font-bold leading-tight text-ink-strong mt-8 mb-4;
 }
 
 
-html:not(.dark) .markdown h2 {
-  @apply leading-tight text-2xl mb-4 mt-6 pb-2 font-bold bg-amber-500 p-2 rounded-sm max-sm:text-xl;
+.markdown h2 {
+  @apply font-display text-2xl font-bold leading-tight text-ink-strong mt-12 mb-5 pb-3 border-b border-rule-strong max-sm:text-xl;
 }
 
-html.dark .markdown h2 {
-  @apply leading-tight text-2xl mb-4 mt-6 pb-2 font-bold bg-amber-600 p-2 rounded-sm max-sm:text-xl;
-}
-
-
-html:not(.dark) .markdown h3 {
-  @apply leading-snug text-lg mb-4 mt-6 font-bold border border-amber-500 border-l-8 border-l-amber-500 p-1;
-}
-
-html.dark .markdown h3 {
-  @apply leading-snug text-lg mb-4 mt-6 font-bold border border-amber-600 border-l-8 border-l-amber-500 p-1;
+.markdown h3 {
+  @apply font-display text-xl font-bold leading-snug text-ink-strong mt-10 mb-4;
 }
 
 
 .markdown h4 {
-  @apply leading-none text-base mb-4 mt-6;
+  @apply font-display text-base font-bold leading-tight text-ink-strong mt-8 mb-3;
 }
 
 .markdown h5 {
-  @apply leading-tight text-sm font-semibold mb-4 mt-6;
+  @apply font-display text-sm font-semibold leading-tight text-ink-strong mt-8 mb-3;
 }
 
 .markdown h6 {
-  @apply leading-tight text-sm font-semibold text-gray-600 mb-4 mt-6;
+  @apply text-sm font-semibold leading-tight text-ink-muted mt-8 mb-3;
 }
 
 .markdown blockquote {
-  @apply text-sm border-l-4 border-gray-300 pl-4 pr-4 text-gray-600 dark:text-gray-300;
+  @apply text-sm border-l-2 border-rule-strong pl-5 pr-4 text-ink-muted;
 }
 
 
 /* 複数テーマ */
 .markdown code[data-theme="material-theme-palenight everforest-light"] {
-  @apply font-mono text-sm rounded-sm tracking-wide max-md:text-xs;
+  @apply font-mono text-sm rounded-none tracking-wide max-md:text-xs;
 }
 
 .markdown code:not([data-theme="material-theme-palenight everforest-light"]) {
-  @apply font-mono text-sm inline bg-gray-200 text-gray-600 dark:bg-gray-600 dark:text-gray-200 rounded-sm px-1.5 py-1 mx-0.5 tracking-wide;
+  @apply font-mono text-sm inline bg-paper-2 text-ink border border-rule rounded-none px-1.5 py-0.5 mx-0.5 tracking-wide;
 }
 
 html:not(.dark) .markdown code[data-theme*="everforest-light"] span {
@@ -105,22 +96,18 @@ html.dark .markdown code[data-theme*="material-theme-palenight"] mark span {
 html:not(.dark) .markdown span code[data-theme*="everforest-light"] span {
   background-color: var(--shiki-light-bg);
   padding: 0.2em 0.2em;
-  border-radius: 4px;
 }
 
 html.dark .markdown span code[data-theme*="material-theme-palenight"] span {
   background-color: var(--shiki-dark-bg);
   padding: 0.2em 0.2em;
-  border-radius: 4px;
 }
 
 html:not(.dark) .markdown pre[data-theme*="everforest-light"] {
-  @apply bg-gray-100 rounded-sm p-1;
   background-color: var(--shiki-light-bg);
 }
 
 html.dark .markdown pre[data-theme*="material-theme-palenight"] {
-  @apply bg-gray-100 rounded-sm p-1;
   background-color: var(--shiki-dark-bg);
 }
 
@@ -137,30 +124,22 @@ html.dark .markdown pre[data-theme*="material-theme-palenight"] {
 }
 
 .markdown kbd {
-  @apply text-xs inline-block rounded-sm border px-1 py-5 align-middle font-normal font-mono shadow;
+  @apply text-xs inline-block rounded-none border border-rule-strong px-1.5 py-0.5 align-middle font-normal font-mono text-ink;
 }
 
 /* Override pygments style background color. */
 .markdown .highlight pre {
-  @apply bg-gray-100!;
-}
-
-.source {
-  @apply text-right italic;
+  @apply bg-paper-2!;
 }
 
 .data-footnote-backref {
-  @apply text-sm;
+  @apply text-sm text-seal;
   font-family: Hiragino Kaku Gothic ProN;
-}
-
-.sr-only {
-  @apply border-t border-gray-300 my-3;
 }
 
 /* Note記法 */
 .markdown .note {
-  @apply p-2 rounded-[20px] my-2;
+  @apply p-4 my-4 border border-rule;
 }
 
 .markdown .note svg {
@@ -174,38 +153,21 @@ html.dark .markdown pre[data-theme*="material-theme-palenight"] {
 }
 
 /* Note(Info) */
-html:not(.dark) .markdown .info {
-  @apply bg-[#bdff8b];
-}
-
-html.dark .markdown .info {
-  @apply bg-[#2B6300];
+.markdown .info {
+  @apply bg-paper-2 text-ink;
 }
 
 .markdown .info svg path {
-  fill: #067c06;
-}
-
-html.dark .markdown .info svg path {
-  fill: #76fe76;
+  fill: var(--color-ink-muted);
 }
 
 /* Note(Warn) */
-html:not(.dark) .markdown .warn {
-  @apply bg-[#ffe284];
-}
-
-html.dark .markdown .warn {
-  @apply bg-[#725b12];
+.markdown .warn {
+  @apply bg-seal-soft text-ink border-l-2 border-l-seal;
 }
 
 .markdown .warn svg path {
-  fill: #915900;
-}
-
-
-html.dark .markdown .warn svg path {
-  fill: #eab308;
+  fill: var(--color-seal);
 }
 
 /* テーブル */
@@ -226,53 +188,23 @@ html.dark .markdown .warn svg path {
 
 
 .markdown table {
-  @apply text-sm border-gray-600 w-full border-collapse overflow-hidden rounded-xs max-md:text-xs;
+  @apply text-sm w-full border-collapse max-md:text-xs;
   min-width: 700px;
 }
 
 .markdown th {
-  @apply border px-1 py-2 bg-indigo-300 text-gray-800 dark:bg-gray-700 dark:text-gray-100 max-md:px-1;
+  @apply border-b border-rule-strong bg-paper-2 text-ink font-semibold text-left px-3 py-2.5 max-md:px-2;
 }
 
 .markdown td {
-  @apply border px-1 py-2 border-t border-indigo-300 text-gray-700 dark:border-gray-600 dark:text-gray-200 max-md:px-1;
+  @apply border-b border-rule text-ink px-3 py-2.5 max-md:px-2;
 }
 
 .markdown tbody tr:nth-child(even) {
-  @apply bg-indigo-100 dark:bg-gray-800;
-}
-
-.markdown tbody tr:nth-child(odd) {
-  @apply bg-white dark:bg-gray-900;
+  @apply bg-paper-2/50;
 }
 
 /* コピペマーク */
-.ready {
-  display: inline-block;
-  height: auto; 
-  border-radius: 4px;
-  position: absolute; 
-  top: 0;
-  right: 0;
-}
-
-.ready:before {
-  content: "📋";
-}
-
-.success {
-  display: inline-block;
-  height: auto; 
-  border-radius: 4px;
-  position: absolute; 
-  top: 0;
-  right: 0;
-}
-
-.success:before {
-  content: "✅";
-}
-
 .markdown span code button {
   @apply hidden;
 }
@@ -292,7 +224,7 @@ html.dark .markdown .warn svg path {
   padding-top: 2px;
   margin-right: 8px;
   position: absolute;
-  border-radius: 25%;
+  border-radius: 0;
 }
 
 .markdown pre {
@@ -307,11 +239,11 @@ html.dark .markdown .warn svg path {
 }
 
 .markdown pre::-webkit-scrollbar-thumb {
-  @apply bg-black/30 rounded-xl dark:bg-black/50;
+  @apply bg-rule-strong;
 }
 
 .markdown pre::-webkit-scrollbar-track {
-  @apply bg-black/10;
+  @apply bg-transparent;
 }
 
 /* Mermaid: improve edge/arrow contrast in dark mode */
@@ -357,7 +289,7 @@ html.dark .markdown svg .arrowMarkerPath {
 
 html.dark .markdown svg .actor-line,
 html.dark .markdown svg .actor{
-  stroke: #dd94f9 !important;
+  stroke: #a1a1aa !important;
 }
 
 html.dark .markdown .pieTitleText {

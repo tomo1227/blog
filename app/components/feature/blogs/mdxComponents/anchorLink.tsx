@@ -15,7 +15,7 @@ export const AnchorLink = ({
     <a
       href={href}
       {...rest}
-      className={`text-blue-500 dark:text-blue-400 underline mx-1 ${
+      className={`text-seal underline decoration-rule-strong underline-offset-4 transition-colors hover:text-ink-strong mx-1 ${
         className ? className : ""
       }`}
       target={isFootNoteBackRef || isFootnoteRef ? undefined : "_blank"}

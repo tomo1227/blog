@@ -10,7 +10,6 @@ import {
   getPosts,
 } from "../../components/feature/blogs/sorts";
 import { Profile } from "../../components/parts/Profile";
-import { TitleIcon } from "../../components/parts/TitleIcon";
 import { XIcon } from "../../components/parts/icons";
 
 const parser = new Parser(jaModel);
@@ -44,53 +43,56 @@ export default createRoute(
     const titleLen = pageTitle.length;
     return c.render(
       <div>
-        <div class={"flex flex-col mb-10 items-center"}>
-          <TitleIcon iconUrl={post?.frontmatter.iconUrl ?? ""} />
+        <header class="mb-12 mt-6">
+          <p class="m-0 mb-4 flex flex-wrap items-center gap-2 text-sm text-ink-muted">
+            <time datetime={post?.frontmatter.createdDate ?? ""} class="tabular-nums">
+              {createdDate}
+            </time>
+            <span aria-hidden="true" class="inline-block h-1 w-1 rounded-full bg-rule-strong"></span>
+            {tags.length > 0 && (
+              <span class="flex flex-wrap gap-3">
+                {tags.map((tag) => (
+                  <a
+                    key={tag}
+                    href={`/tags/${tag}`}
+                    class="text-ink-muted underline decoration-rule-strong underline-offset-4 transition-colors hover:text-seal hover:decoration-seal"
+                  >
+                    {tag}
+                  </a>
+                ))}
+              </span>
+            )}
+          </p>
           <h1
-            class={`text-center leading-tight text-3xl mb-0 mt-6 pb-2 font-bold flex justify-center flex-wrap ${titleLen > 20 ? "md:w-[90%]" : ""}`}
+            class={`font-display text-3xl font-bold leading-snug text-ink-strong ${titleLen > 20 ? "md:w-[90%]" : ""}`}
           >
             {splitedTitle.map((word, index) => (
               <span key={index}>{word}</span>
             ))}
           </h1>
-          <ul class="flex flex-wrap gap-2 m-0 p-0 list-none">
-            {tags.map((tag) => (
-              <li key={tag} class="inline-block">
-                <a
-                  href={`/tags/${tag}`}
-                  class="relative inline-block h-7 leading-7 px-3 bg-sky-500 rounded-full text-white text-xs no-underline transition duration-200 hover:bg-gray-700"
-                >
-                  {tag}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div class="text-gray-500 dark:text-gray-400 text-sm max-md:text-xs pt-2">
-            作成日&nbsp;
-            <time class="text-gray-600 dark:text-gray-300 text-base mr-1">
-              {createdDate}
-            </time>
-          </div>
-        </div>
+        </header>
         <article class={"markdown"}>{post?.Component({})}</article>
 
-        <div class={"mt-10 flex items-center justify-center gap-2"}>
+        <div class="mt-14 flex items-center justify-center gap-3 border-t border-rule pt-8 text-sm text-ink-muted">
           <span>この記事をシェアする</span>
           <a
             href={`https://twitter.com/intent/tweet?url=https://pathy.jp/posts/${post?.entryName
               }&text=${post?.frontmatter.title}${" - "}Tomoki Ota's Blog`}
             referrerpolicy="no-referrer"
-            class={"flex hover:opacity-70 transition-opacity"}
+            aria-label="Xでシェアする"
+            class={"text-ink-muted transition-colors hover:text-ink-strong"}
           >
-            <XIcon size={26} />
+            <XIcon size={18} />
           </a>
         </div>
 
         <Profile />
         {hasLatestPosts && (
-          <div class={"flex flex-col gap-3"}>
-            <p class={"font-bold"}>新着記事</p>
-            <div class={"flex flex-col gap-4"}>
+          <section aria-labelledby="latest-posts-heading" class="mt-14">
+            <h2 id="latest-posts-heading" class="mb-2 mt-0 font-display text-xl font-bold text-ink-strong">
+              新着記事
+            </h2>
+            <div>
               {latestPosts.map((post) => (
                 <Fragment key={post.entryName}>
                   <ArticleListItem
@@ -104,7 +106,7 @@ export default createRoute(
                 </Fragment>
               ))}
             </div>
-          </div>
+          </section>
         )}
       </div >,
       {
