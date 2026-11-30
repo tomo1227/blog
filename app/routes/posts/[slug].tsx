@@ -86,14 +86,13 @@ export default createRoute(
         <Profile />
         {hasLatestPosts && (
           <div class={"mt-12 flex flex-col gap-3"}>
-            <p class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400">新着記事</p>
+            <p class="font-mono text-xs text-slate-500 dark:text-slate-400">新着記事</p>
             <div class={"flex flex-col"}>
               {latestPosts.map((post) => (
                 <ArticleListItem
                   entryName={post.entryName}
                   createdDate={post.frontmatter.createdDate}
                   title={post.frontmatter.title}
-                  description={post.frontmatter.description}
                   tags={post.frontmatter.tags}
                 />
               ))}

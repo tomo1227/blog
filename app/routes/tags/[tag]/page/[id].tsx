@@ -41,7 +41,6 @@ export default createRoute(
           <ArticleListItem
             title={post.frontmatter.title}
             createdDate={post.frontmatter.createdDate}
-            description={post.frontmatter.description}
             tags={post.frontmatter.tags}
             entryName={post.entryName}
           />
