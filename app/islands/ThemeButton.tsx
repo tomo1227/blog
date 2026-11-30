@@ -14,7 +14,7 @@ export default function ThemeButton() {
       onClick={toggleTheme}
       type="button"
       aria-label="ダークモードとライトモードを切り替える"
-      class="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-500 transition-colors duration-200 hover:bg-slate-100/80 hover:text-blue-700 focus-visible:bg-slate-100/80 focus-visible:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:text-slate-400 dark:hover:bg-zinc-700/40 dark:hover:text-blue-400 dark:focus-visible:bg-zinc-700/40 dark:focus-visible:text-blue-400 dark:focus-visible:outline-blue-400"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-600 shadow-xs transition-colors duration-200 hover:border-slate-400 hover:bg-slate-100 hover:text-blue-700 focus-visible:border-slate-400 focus-visible:bg-slate-100 focus-visible:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:border-zinc-600 dark:bg-zinc-700/40 dark:text-slate-300 dark:hover:border-zinc-500 dark:hover:bg-zinc-600/40 dark:hover:text-blue-400 dark:focus-visible:border-zinc-500 dark:focus-visible:bg-zinc-600/40 dark:focus-visible:text-blue-400 dark:focus-visible:outline-blue-400"
     >
       <LightIcon />
       <DarkIcon />
