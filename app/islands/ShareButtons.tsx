@@ -1,9 +1,10 @@
 import { useEffect, useState } from "hono/jsx";
 
-const XIcon = (props: { size?: number }) => (
+const XIcon = () => (
   <svg
-    class="dark:fill-white fill-black"
-    height={props.size ?? 20}
+    class="fill-current"
+    width="18"
+    height="18"
     viewBox="0 0 31 32"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
@@ -15,9 +16,9 @@ const XIcon = (props: { size?: number }) => (
 
 const CopyIcon = () => (
   <svg
-    class="dark:stroke-white stroke-black"
-    width="20"
-    height="20"
+    class="stroke-current"
+    width="18"
+    height="18"
     viewBox="0 0 24 24"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
@@ -41,8 +42,8 @@ const CopyIcon = () => (
 const CheckIcon = () => (
   <svg
     class="stroke-green-600 dark:stroke-green-400"
-    width="20"
-    height="20"
+    width="18"
+    height="18"
     viewBox="0 0 24 24"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
@@ -59,9 +60,9 @@ const CheckIcon = () => (
 
 const ShareIcon = () => (
   <svg
-    class="dark:stroke-white stroke-black"
-    width="20"
-    height="20"
+    class="stroke-current"
+    width="18"
+    height="18"
     viewBox="0 0 24 24"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
@@ -106,13 +107,16 @@ export default function ShareButtons({ url, title, description }: ShareButtonsPr
   const xUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(shareText)}`;
 
   const handleCopy = async () => {
+    // クリップボード書き込みの完了を待たずに即時フィードバックを出す
+    // (writeText が解決しない環境でも UI が確実に切り替わる)
+    if (copied) return;
+    setCopied(true);
     try {
       await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
     } catch {
-      // 非対応環境では何もしない
+      // 非対応環境では書き込みに失敗してもフィードバックは維持する
     }
+    setTimeout(() => setCopied(false), 2000);
   };
 
   const handleNativeShare = async () => {
@@ -125,47 +129,50 @@ export default function ShareButtons({ url, title, description }: ShareButtonsPr
     }
   };
 
-  const buttonBaseClass =
-    "inline-flex items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-800";
+  // 記事一覧と同じLEDスパイン+ホバーサーフェスの帯
+  const shareControl =
+    "group relative inline-flex h-11 items-center gap-2 rounded-r-lg pl-4 pr-4 font-mono text-sm no-underline cursor-pointer touch-manipulation text-slate-700 transition-colors duration-200 hover:bg-slate-100/80 hover:text-blue-700 active:bg-slate-200/70 focus-visible:bg-slate-100/80 focus-visible:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:h-9 dark:text-slate-300 dark:hover:bg-zinc-700/40 dark:hover:text-blue-400 dark:active:bg-zinc-700/60 dark:focus-visible:bg-zinc-700/40 dark:focus-visible:text-blue-400 dark:focus-visible:outline-blue-400";
+
+  const spine =
+    "absolute inset-y-1.5 left-0 w-0.5 origin-center rounded-full bg-blue-700 transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:scale-y-100 group-focus-visible:scale-y-100 dark:bg-blue-400";
 
   return (
-    <div class="mt-10 flex flex-col items-center gap-3">
-      <span class="text-sm text-slate-600 dark:text-slate-400">この記事をシェアする</span>
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <a
-          href={xUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class={`${buttonBaseClass} border-slate-200 bg-white text-slate-800 hover:bg-slate-50 dark:border-zinc-600 dark:bg-zinc-800 dark:text-slate-100 dark:hover:bg-zinc-700`}
-          aria-label="X（旧Twitter）でシェア"
-        >
-          <XIcon size={18} />
-          <span class="hidden sm:inline">Xでシェア</span>
+    <div class="mt-12">
+      <p class="flex items-center gap-3 font-mono text-xs text-slate-500 dark:text-slate-400">
+        この記事をシェア
+        <span aria-hidden="true" class="h-px grow bg-slate-200 dark:bg-zinc-600" />
+      </p>
+      <div class="-ml-4 mt-3 flex flex-wrap items-center gap-3 max-md:-ml-2">
+        <a class={shareControl} href={xUrl} target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true" class={`${spine} scale-y-0`} />
+          <XIcon />
+          <span class="sr-only sm:not-sr-only">Xでシェア</span>
         </a>
 
         <button
           type="button"
           onClick={handleCopy}
-          class={`${buttonBaseClass} border-slate-200 bg-white text-slate-800 hover:bg-slate-50 dark:border-zinc-600 dark:bg-zinc-800 dark:text-slate-100 dark:hover:bg-zinc-700`}
-          aria-label={copied ? "URLをコピーしました" : "URLをコピー"}
-          aria-live="polite"
+          class={`${shareControl}${copied ? " bg-slate-100/80 dark:bg-zinc-700/40" : ""}`}
         >
+          <span
+            aria-hidden="true"
+            class={`${spine} ${copied ? "scale-y-100" : "scale-y-0"}`}
+          />
           {copied ? <CheckIcon /> : <CopyIcon />}
-          <span class="hidden sm:inline">{copied ? "コピー済み" : "リンクをコピー"}</span>
+          <span class="sr-only sm:not-sr-only">{copied ? "コピー済み" : "リンクをコピー"}</span>
         </button>
 
         {canShare && (
-          <button
-            type="button"
-            onClick={handleNativeShare}
-            class={`${buttonBaseClass} border-slate-200 bg-white text-slate-800 hover:bg-slate-50 dark:border-zinc-600 dark:bg-zinc-800 dark:text-slate-100 dark:hover:bg-zinc-700`}
-            aria-label="他のアプリでシェア"
-          >
+          <button type="button" onClick={handleNativeShare} class={shareControl}>
+            <span aria-hidden="true" class={`${spine} scale-y-0`} />
             <ShareIcon />
-            <span class="hidden sm:inline">シェア</span>
+            <span class="sr-only sm:not-sr-only">シェア</span>
           </button>
         )}
       </div>
+      <span role="status" aria-atomic="true" class="sr-only">
+        {copied ? "URLをコピーしました" : ""}
+      </span>
     </div>
   );
 }
