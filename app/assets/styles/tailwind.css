@@ -44,3 +44,12 @@ body {
     @apply m-0;
   }
 }
+
+/* ページ全体のスクロールバーを非表示(スクロール自体は可能) */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
