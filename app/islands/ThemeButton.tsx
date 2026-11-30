@@ -12,7 +12,7 @@ export default function ThemeButton() {
   return (
     <button
       onClick={toggleTheme}
-      class="border-gray-300 dark:text-white border dark:border-gray-600 h-10 w-10 flex justify-center rounded-md transition-opacity hover:opacity-70  shadow-xs items-center"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-500 transition-colors duration-200 hover:bg-slate-100/80 hover:text-blue-700 focus-visible:bg-slate-100/80 focus-visible:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:text-slate-400 dark:hover:bg-zinc-700/40 dark:hover:text-blue-400 dark:focus-visible:bg-zinc-700/40 dark:focus-visible:text-blue-400 dark:focus-visible:outline-blue-400"
       type="button"
     >
       <LightIcon />
@@ -23,7 +23,7 @@ export default function ThemeButton() {
 
 const DarkIcon = () => (
   <svg
-    class="h-6 w-6 hidden dark:block"
+    class="h-[18px] w-[18px] hidden dark:block"
     fill="currentColor"
     viewBox="0 0 20 20"
     xmlns="http://www.w3.org/2000/svg"
@@ -35,7 +35,7 @@ const DarkIcon = () => (
 
 const LightIcon = () => (
   <svg
-    class="h-6 w-6 block dark:hidden stroke-gray-500"
+    class="h-[18px] w-[18px] block dark:hidden"
     fill="none"
     viewBox="0 0 24 24"
     xmlns="http://www.w3.org/2000/svg"
