@@ -7,6 +7,10 @@
     {
       "name": "marketing-skills",
       "source": "./marketing-skills"
+    },
+    {
+      "name": "web-quality-skills",
+      "source": "./web-quality-skills"
     }
   ]
 }

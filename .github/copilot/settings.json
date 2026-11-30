@@ -8,6 +8,7 @@
     }
   },
   "enabledPlugins": {
-    "marketing-skills@apm-p-15d25ca4": true
+    "marketing-skills@apm-p-15d25ca4": true,
+    "web-quality-skills@apm-p-15d25ca4": true
   }
 }

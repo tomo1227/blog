@@ -3,6 +3,96 @@ apm_version: 0.39.2
 manifest_targets:
 - copilot
 dependencies:
+- repo_url: addyosmani/web-quality-skills
+  name: web-quality-skills
+  host: github.com
+  resolved_commit: afa8da942115f2961fdbfa80807ea0b232ff6c00
+  version: 2.0.0
+  package_type: marketplace_plugin
+  content_hash: sha256:3b4487ef7290c8b127788437b7113366048a6cbd8fc6a3e34ae83bec17d30a20
+  declared_license: MIT
+  carried_licenses:
+  - path: .apm/skills/accessibility/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: .apm/skills/best-practices/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: .apm/skills/core-web-vitals/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: .apm/skills/performance/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: .apm/skills/seo/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: .apm/skills/web-quality-audit/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: .gemini/skills/accessibility/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: .gemini/skills/best-practices/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: .gemini/skills/core-web-vitals/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: .gemini/skills/performance/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: .gemini/skills/seo/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: .gemini/skills/web-quality-audit/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: codex/skills/accessibility/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: codex/skills/best-practices/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: codex/skills/core-web-vitals/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: codex/skills/performance/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: codex/skills/seo/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: codex/skills/web-quality-audit/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: skills/accessibility/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: skills/best-practices/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: skills/core-web-vitals/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: skills/performance/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: skills/seo/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  - path: skills/web-quality-audit/LICENSE
+    source: LICENSE
+    hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+  native_plugin:
+    name: web-quality-skills
+    root: .agents/plugins/web-quality-skills
+    fingerprint: sha256:fdc2742e02ae91f60d0afcc3c7cd504d845607c4b4ea799c45094adbff548f72
+    marketplace:
+      name: apm-p-15d25ca4
+      path: ./.agents/plugins
+  native_declared:
+  - copilot
 - repo_url: anthropics/skills
   name: frontend-design
   host: github.com
