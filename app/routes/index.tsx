@@ -2,8 +2,9 @@ import { createRoute } from "honox/factory";
 import { getTotalPages, getPostsByPage } from "../components/feature/blogs/sorts";
 import { ArticleListItem } from "../components/feature/blogs/ArticleListItems";
 import Pagination from "../components/parts/Pagination";
+import { POSTS_PER_PAGE } from "../constants";
 
-const pageSize = 10;
+const pageSize = POSTS_PER_PAGE;
 
 export default createRoute((c) => {
   const posts = getPostsByPage(1, pageSize);

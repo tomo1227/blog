@@ -3,8 +3,9 @@ import { ssgParams } from "hono/ssg";
 import { getPostsByPage, getTotalPages } from "../../components/feature/blogs/sorts";
 import { ArticleListItem } from "../../components/feature/blogs/ArticleListItems";
 import Pagination from "../../components/parts/Pagination";
+import { BLOG_TITLE, POSTS_PER_PAGE } from "../../constants";
 
-const pageSize = 10;
+const pageSize = POSTS_PER_PAGE;
 
 export default createRoute(
   ssgParams(async () => {
@@ -48,7 +49,11 @@ export default createRoute(
           ariaLabel="記事一覧のページ送り"
         />
         <div class="h-8" />
-      </div>
+      </div>,
+      {
+        title: `記事一覧 ${currentPage + 1}ページ目`,
+        description: `${BLOG_TITLE}の全記事一覧の${currentPage + 1}ページ目です。フロントエンドからバックエンドまでの技術記事をまとめて読めます。`,
+      }
     );
   }
 );

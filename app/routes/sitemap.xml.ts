@@ -2,6 +2,7 @@ import { createRoute } from "honox/factory";
 import {
   getPosts,
   getTags,
+  getPostsFilteredByTag,
   getTotalPages,
   getTotalPagesFilteredByTag,
 } from "../components/feature/blogs/sorts";
@@ -25,18 +26,23 @@ export default createRoute((c) => {
     );
   };
 
-  addUrl("/");
+  addUrl("/", posts[0]?.frontmatter.createdDate.slice(0, 10));
 
   posts.forEach((post) => {
-    addUrl(`/posts/${post.entryName}`, post.frontmatter.createdDate.slice(0, 10));
+    const lastmod = (post.frontmatter.updatedDate ?? post.frontmatter.createdDate).slice(0, 10);
+    addUrl(`/posts/${post.entryName}`, lastmod);
   });
 
   tags.forEach((tag) => {
     const encodedTag = encodeURIComponent(tag);
-    addUrl(`/tags/${encodedTag}`);
+    const latestPost = getPostsFilteredByTag(tag)[0];
+    const lastmod = latestPost
+      ? (latestPost.frontmatter.updatedDate ?? latestPost.frontmatter.createdDate).slice(0, 10)
+      : undefined;
+    addUrl(`/tags/${encodedTag}`, lastmod);
     const totalPages = getTotalPagesFilteredByTag(POSTS_PER_PAGE, tag);
     for (let page = 2; page <= totalPages; page++) {
-      addUrl(`/tags/${encodedTag}/page/${page}`);
+      addUrl(`/tags/${encodedTag}/page/${page}`, lastmod);
     }
   });
 

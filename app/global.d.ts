@@ -5,6 +5,7 @@ type Head = {
   title?: string;
   frontmatter?: Frontmatter;
   entryName?: string;
+  description?: string;
 };
 
 declare module "hono" {
