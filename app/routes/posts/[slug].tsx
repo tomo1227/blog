@@ -1,5 +1,4 @@
 import { jaModel, Parser } from "budoux";
-import { Fragment } from "hono/jsx/jsx-runtime";
 import { ssgParams } from "hono/ssg";
 import { createRoute } from "honox/factory";
 import { ArticleListItem } from "../../components/feature/blogs/ArticleListItems";
@@ -10,7 +9,6 @@ import {
   getPosts,
 } from "../../components/feature/blogs/sorts";
 import { Profile } from "../../components/parts/Profile";
-import { TitleIcon } from "../../components/parts/TitleIcon";
 import { XIcon } from "../../components/parts/icons";
 
 const parser = new Parser(jaModel);
@@ -35,6 +33,7 @@ export default createRoute(
 
     const pageTitle = post?.frontmatter.title ?? "";
     const createdDate = formattedDate(post?.frontmatter.createdDate ?? "");
+    const rawDate = post?.frontmatter.createdDate ?? "";
     const tags = post?.frontmatter.tags ?? [];
 
 
@@ -44,34 +43,32 @@ export default createRoute(
     const titleLen = pageTitle.length;
     return c.render(
       <div>
-        <div class={"flex flex-col mb-10 items-center"}>
-          <TitleIcon iconUrl={post?.frontmatter.iconUrl ?? ""} />
+        <header class="mb-10">
+          <div class="flex items-center gap-3 font-mono text-sm text-slate-500 dark:text-slate-400 max-md:text-xs">
+            <time datetime={rawDate.slice(0, 10)}>{createdDate}</time>
+            <span aria-hidden="true" class="h-px grow bg-slate-200 dark:bg-zinc-600" />
+            <ul class="flex flex-wrap gap-x-3">
+              {tags.map((tag) => (
+                <li key={tag}>
+                  <a
+                    href={`/tags/${tag}`}
+                    class="no-underline transition-colors hover:text-blue-700 dark:hover:text-blue-400"
+                  >
+                    <span class="text-blue-700 dark:text-blue-400">#</span>
+                    {tag}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
           <h1
-            class={`text-center leading-tight text-3xl mb-0 mt-6 pb-2 font-bold flex justify-center flex-wrap ${titleLen > 20 ? "md:w-[90%]" : ""}`}
+            class={`mt-4 leading-tight text-3xl font-bold tracking-tight text-slate-800 dark:text-slate-200 max-md:text-2xl ${titleLen > 20 ? "md:w-[90%]" : ""}`}
           >
             {splitedTitle.map((word, index) => (
               <span key={index}>{word}</span>
             ))}
           </h1>
-          <ul class="flex flex-wrap gap-2 m-0 p-0 list-none">
-            {tags.map((tag) => (
-              <li key={tag} class="inline-block">
-                <a
-                  href={`/tags/${tag}`}
-                  class="relative inline-block h-7 leading-7 px-3 bg-sky-500 rounded-full text-white text-xs no-underline transition duration-200 hover:bg-gray-700"
-                >
-                  {tag}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div class="text-gray-500 dark:text-gray-400 text-sm max-md:text-xs pt-2">
-            作成日&nbsp;
-            <time class="text-gray-600 dark:text-gray-300 text-base mr-1">
-              {createdDate}
-            </time>
-          </div>
-        </div>
+        </header>
         <article class={"markdown"}>{post?.Component({})}</article>
 
         <div class={"mt-10 flex items-center justify-center gap-2"}>
@@ -88,20 +85,17 @@ export default createRoute(
 
         <Profile />
         {hasLatestPosts && (
-          <div class={"flex flex-col gap-3"}>
-            <p class={"font-bold"}>新着記事</p>
-            <div class={"flex flex-col gap-4"}>
+          <div class={"mt-12 flex flex-col gap-3"}>
+            <p class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400">新着記事</p>
+            <div class={"flex flex-col"}>
               {latestPosts.map((post) => (
-                <Fragment key={post.entryName}>
-                  <ArticleListItem
-                    entryName={post.entryName}
-                    createdDate={post.frontmatter.createdDate}
-                    title={post.frontmatter.title}
-                    description={post.frontmatter.description}
-                    iconUrl={post.frontmatter.iconUrl}
-                    tags={post.frontmatter.tags}
-                  />
-                </Fragment>
+                <ArticleListItem
+                  entryName={post.entryName}
+                  createdDate={post.frontmatter.createdDate}
+                  title={post.frontmatter.title}
+                  description={post.frontmatter.description}
+                  tags={post.frontmatter.tags}
+                />
               ))}
             </div>
           </div>

@@ -4,41 +4,32 @@ type Props = {
   title: string;
   createdDate: string;
   description: string;
-  iconUrl: string;
   tags: string[];
   entryName: string;
 };
-export const ArticleListItem = (props: Props) => {
+
+export const ArticleListItem = ({ title, createdDate, description, tags, entryName }: Props) => {
   return (
-    <a href={`/posts/${props.entryName}`}>
-      <div class={"flex gap-6 items-center"}>
-        <div
-          class={
-            "flex items-center rounded-xl bg-[#f8f1d4] dark:bg-[#353535] p-4 shrink-0 max-h-20"
-          }
-        >
-          <img
-            src={props.iconUrl}
-            alt="article icon"
-            class={"w-12 h-12"}
-            width={48}
-            height={48}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class={"flex flex-col gap-2 dark:text-gray-100"}>
-          <h2 class={"text-xl font-semibold hover:underline max-md:text-lg"}>
-            {props.title}
-          </h2>
-          <div>
-            <time
-              class={"text-gray-500 dark:text-gray-400 text-sm max-md:text-xs"}
-            >
-              {formattedDate(props.createdDate)}
-            </time>
-          </div>
-        </div>
+    <a
+      class="group -mx-4 flex gap-5 border-l-2 border-slate-200 py-5 pl-5 no-underline transition-colors duration-300 hover:border-blue-700 dark:border-zinc-600 dark:hover:border-blue-400 max-md:-mx-2 max-md:pl-3"
+      href={`/posts/${entryName}`}
+    >
+      <time
+        class="w-[4.5rem] shrink-0 pt-1 font-mono text-[13px] tracking-tight text-slate-500 dark:text-slate-400 max-md:w-20 max-md:text-xs"
+        datetime={createdDate.slice(0, 10)}
+      >
+        {formattedDate(createdDate)}
+      </time>
+      <div class="min-w-0 grow">
+        <h2 class="text-lg font-medium leading-snug text-slate-800 transition-colors group-hover:text-blue-700 dark:text-slate-200 dark:group-hover:text-blue-400 max-md:text-base">
+          {title}
+        </h2>
+        <ul class="mt-1.5 flex flex-wrap gap-x-3 font-mono text-xs text-slate-400 dark:text-slate-500">
+          {tags.map((tag) => (
+            <li>#{tag}</li>
+          ))}
+        </ul>
+        <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{description}</p>
       </div>
     </a>
   );
