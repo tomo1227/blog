@@ -10,6 +10,7 @@ import {
 } from "../../components/feature/blogs/sorts";
 import { Profile } from "../../components/parts/Profile";
 import { XIcon } from "../../components/parts/icons";
+import ShareButtons from "../../islands/ShareButtons";
 
 const parser = new Parser(jaModel);
 
@@ -71,17 +72,11 @@ export default createRoute(
         </header>
         <article class={"markdown"}>{post?.Component({})}</article>
 
-        <div class={"mt-10 flex items-center justify-center gap-2"}>
-          <span>この記事をシェアする</span>
-          <a
-            href={`https://twitter.com/intent/tweet?url=https://pathy.jp/posts/${post?.entryName
-              }&text=${post?.frontmatter.title}${" - "}Tomoki Ota's Blog`}
-            referrerpolicy="no-referrer"
-            class={"flex hover:opacity-70 transition-opacity"}
-          >
-            <XIcon size={26} />
-          </a>
-        </div>
+        <ShareButtons
+          url={`https://pathy.jp/posts/${post?.entryName}`}
+          title={post?.frontmatter.title ?? ""}
+          description={`${post?.frontmatter.title ?? ""} - Tomoki Ota's Blog`}
+        />
 
         <Profile />
         {hasLatestPosts && (
