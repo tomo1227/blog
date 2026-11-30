@@ -2,7 +2,7 @@ export const Footer = () => (
   <footer class="flex flex-col items-center gap-3 my-6 mt-auto">
     <div class="flex items-center gap-2">
       <a
-        class="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-500 transition-colors duration-200 hover:text-blue-700 focus-visible:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:text-slate-400 dark:hover:text-blue-400 dark:focus-visible:text-blue-400 dark:focus-visible:outline-blue-400"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-500 transition-colors duration-200 hover:bg-slate-100/80 hover:text-blue-700 focus-visible:bg-slate-100/80 focus-visible:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:text-slate-400 dark:hover:bg-zinc-700/40 dark:hover:text-blue-400 dark:focus-visible:bg-zinc-700/40 dark:focus-visible:text-blue-400 dark:focus-visible:outline-blue-400"
         href="https://www.instagram.com/tomomon1227"
         target="_blank"
         rel="noopener noreferrer"
@@ -18,7 +18,7 @@ export const Footer = () => (
         </svg>
       </a>
       <a
-        class="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-500 transition-colors duration-200 hover:text-blue-700 focus-visible:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:text-slate-400 dark:hover:text-blue-400 dark:focus-visible:text-blue-400 dark:focus-visible:outline-blue-400"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-500 transition-colors duration-200 hover:bg-slate-100/80 hover:text-blue-700 focus-visible:bg-slate-100/80 focus-visible:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:text-slate-400 dark:hover:bg-zinc-700/40 dark:hover:text-blue-400 dark:focus-visible:bg-zinc-700/40 dark:focus-visible:text-blue-400 dark:focus-visible:outline-blue-400"
         href="https://x.com/tomomon1227"
         target="_blank"
         rel="noopener noreferrer"
