@@ -20,6 +20,8 @@ dependencies:
     - cloudflare/skills/skills/workers-best-practices
     - cloudflare/skills/skills/frameworks-on-cloudflare
 
+    # Marketing
+    - coreyhaines31/marketingskills
   mcp: []
 # apm pack に含めるローカルコンテンツ
 includes: []

@@ -1,0 +1,12 @@
+{
+  "name": "apm-p-15d25ca4",
+  "owner": {
+    "name": "APM"
+  },
+  "plugins": [
+    {
+      "name": "marketing-skills",
+      "source": "./marketing-skills"
+    }
+  ]
+}

@@ -69,6 +69,342 @@ dependencies:
   - path: LICENSE
     source: LICENSE
     hash: sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
+- repo_url: coreyhaines31/marketingskills
+  name: marketing-skills
+  host: github.com
+  resolved_commit: 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64
+  version: 2.14.29
+  package_type: marketplace_plugin
+  content_hash: sha256:6cd06de6f3996ee819f5e9c089cbc6f33afe1a34ccfc3e918ca8ec2537c596bc
+  declared_license: MIT
+  carried_licenses:
+  - path: .apm/skills/ab-testing/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/ad-creative/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/ads/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/ai-seo/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/analytics/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/aso/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/attribution/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/churn-prevention/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/co-marketing/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/cold-email/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/community-marketing/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/competitor-profiling/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/competitors/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/content-strategy/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/conversion-tracking/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/copy-editing/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/copywriting/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/cro/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/customer-research/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/directory-submissions/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/emails/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/events/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/free-tools/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/image/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/influencer-marketing/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/launch/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/lead-magnets/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/link-building/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/marketing-council/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/marketing-ideas/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/marketing-loops/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/marketing-plan/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/marketing-psychology/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/offers/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/onboarding/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/paywalls/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/popups/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/pricing/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/product-marketing/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/programmatic-seo/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/prospecting/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/public-relations/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/referrals/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/reverse-engineer-marketing/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/revops/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/sales-enablement/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/schema/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/seo-audit/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/signup/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/site-architecture/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/sms/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/social/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: .apm/skills/video/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/ab-testing/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/ad-creative/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/ads/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/ai-seo/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/analytics/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/aso/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/attribution/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/churn-prevention/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/co-marketing/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/cold-email/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/community-marketing/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/competitor-profiling/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/competitors/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/content-strategy/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/conversion-tracking/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/copy-editing/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/copywriting/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/cro/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/customer-research/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/directory-submissions/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/emails/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/events/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/free-tools/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/image/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/influencer-marketing/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/launch/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/lead-magnets/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/link-building/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/marketing-council/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/marketing-ideas/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/marketing-loops/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/marketing-plan/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/marketing-psychology/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/offers/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/onboarding/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/paywalls/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/popups/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/pricing/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/product-marketing/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/programmatic-seo/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/prospecting/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/public-relations/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/referrals/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/reverse-engineer-marketing/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/revops/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/sales-enablement/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/schema/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/seo-audit/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/signup/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/site-architecture/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/sms/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/social/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  - path: skills/video/LICENSE
+    source: LICENSE
+    hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  native_plugin:
+    name: marketing-skills
+    root: .agents/plugins/marketing-skills
+    fingerprint: sha256:c63961c71b602926c2a72459ab1a546baa5d9ea2511ac93c355a035eb0a3585f
+    marketplace:
+      name: apm-p-15d25ca4
+      path: ./.agents/plugins
+  native_declared:
+  - copilot
 - repo_url: github/awesome-copilot
   name: git-commit
   host: github.com
