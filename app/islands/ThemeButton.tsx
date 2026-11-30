@@ -12,8 +12,9 @@ export default function ThemeButton() {
   return (
     <button
       onClick={toggleTheme}
-      class="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-500 transition-colors duration-200 hover:bg-slate-100/80 hover:text-blue-700 focus-visible:bg-slate-100/80 focus-visible:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:text-slate-400 dark:hover:bg-zinc-700/40 dark:hover:text-blue-400 dark:focus-visible:bg-zinc-700/40 dark:focus-visible:text-blue-400 dark:focus-visible:outline-blue-400"
       type="button"
+      aria-label="ダークモードとライトモードを切り替える"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-500 transition-colors duration-200 hover:bg-slate-100/80 hover:text-blue-700 focus-visible:bg-slate-100/80 focus-visible:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:text-slate-400 dark:hover:bg-zinc-700/40 dark:hover:text-blue-400 dark:focus-visible:bg-zinc-700/40 dark:focus-visible:text-blue-400 dark:focus-visible:outline-blue-400"
     >
       <LightIcon />
       <DarkIcon />
@@ -27,8 +28,8 @@ const DarkIcon = () => (
     fill="currentColor"
     viewBox="0 0 20 20"
     xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
   >
-    <title>dark theme icon</title>
     <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
   </svg>
 );
@@ -39,9 +40,10 @@ const LightIcon = () => (
     fill="none"
     viewBox="0 0 24 24"
     xmlns="http://www.w3.org/2000/svg"
+    stroke="currentColor"
     stroke-width="2"
+    aria-hidden="true"
   >
-    <title>light theme icon</title>
     <path
       d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
       stroke-linecap="round"
