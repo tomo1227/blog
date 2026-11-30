@@ -10,6 +10,7 @@ dependencies:
 
     # UI
     - anthropics/skills/skills/frontend-design
+    - nextlevelbuilder/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max
 
     # Hono
     - honojs/skills/skills/hono
