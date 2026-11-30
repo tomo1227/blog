@@ -142,7 +142,7 @@ export default function ShareButtons({ url, title, description }: ShareButtonsPr
         この記事をシェア
         <span aria-hidden="true" class="h-px grow bg-slate-200 dark:bg-zinc-600" />
       </p>
-      <div class="-ml-4 mt-3 flex flex-wrap items-center gap-3 max-md:-ml-2">
+      <div class="mt-3 flex flex-wrap items-center justify-end gap-3 md:-ml-4">
         <a class={shareControl} href={xUrl} target="_blank" rel="noopener noreferrer">
           <span aria-hidden="true" class={`${spine} scale-y-0`} />
           <XIcon />
