@@ -11,6 +11,7 @@ dependencies:
     # UI
     - anthropics/skills/skills/frontend-design
     - nextlevelbuilder/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max
+    - pbakaus/impeccable/plugin/skills/impeccable
 
     # Hono
     - honojs/skills/skills/hono
