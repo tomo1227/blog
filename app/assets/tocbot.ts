@@ -4,7 +4,7 @@ tocbot.init({
   tocSelector: "#toc",
   contentSelector: ".markdown",
   headingSelector: "h1, h2, h3",
-  headingsOffset: 40,
+  headingsOffset: 72,
   collapseDepth: 3,
-  scrollSmoothOffset: -40,
+  scrollSmoothOffset: -72,
 });

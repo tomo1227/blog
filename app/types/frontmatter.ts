@@ -3,5 +3,4 @@ export type Frontmatter = {
   createdDate: string;
   description: string;
   tags: string[];
-  iconUrl: string;
 };

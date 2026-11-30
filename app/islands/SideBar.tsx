@@ -1,44 +1,25 @@
-import { useEffect, useState } from "hono/jsx";
+import { useState } from "hono/jsx";
 
 type SideBarProps = {
   tags: string[];
 };
 
+// 表示数の切り替えはCSS(tailwind.cssの.tag-list)で行い、SSRの初期描画と
+// hydration後の見た目を一致させてちらつきを防ぐ。JSは開閉操作のみ扱う。
 export default function SideBar({ tags }: SideBarProps) {
-  const [showMore, setShowMore] = useState(false);
-  const [visibleTagsCount, setVisibleTagsCount] = useState(5);
+  const [expanded, setExpanded] = useState(false);
 
-  const toggleMoreTags = () => {
-    setShowMore((prev) => !prev);
+  const toggleTags = () => {
+    setExpanded((prev) => !prev);
   };
-
-  const updateVisibleTagsCount = () => {
-    const width = window.innerWidth;
-    if (width > 1200) {
-      setVisibleTagsCount(tags.length);
-      setShowMore(true);
-    } else if (width > 550) {
-      setVisibleTagsCount(6);
-      setShowMore(false);
-    } else {
-      setVisibleTagsCount(4);
-      setShowMore(false);
-    }
-  };
-
-  useEffect(() => {
-    updateVisibleTagsCount();
-    window.addEventListener("resize", updateVisibleTagsCount);
-    return () => {
-      window.removeEventListener("resize", updateVisibleTagsCount);
-    };
-  }, []);
 
   return (
     <aside id="side-tag-bar" class="w-1/6 p-4 flex justify-center fixed left-10">
       <nav id="tag-nav">
-        <ul class="flex flex-wrap gap-2 mt-20 p-0 list-none">
-          {tags.slice(0, showMore ? tags.length : visibleTagsCount).map((tag) => (
+        <ul
+          class={`tag-list flex flex-wrap gap-2 mt-20 p-0 list-none${expanded ? " expanded" : ""}`}
+        >
+          {tags.map((tag) => (
             <li key={tag} class="inline-block">
               <a
                 href={`/tags/${tag}`}
@@ -48,17 +29,15 @@ export default function SideBar({ tags }: SideBarProps) {
               </a>
             </li>
           ))}
-
-          {visibleTagsCount < tags.length && (
-            <li key="more" class="inline-block">
-              <button
-                onClick={toggleMoreTags}
-                class="relative inline-block h-7 leading-7 px-3 bg-slate-500 rounded-full text-white text-xs no-underline transition duration-200 hover:bg-gray-700"
-              >
-                {showMore ? "タグを隠す" : "タグを表示"}
-              </button>
-            </li>
-          )}
+          <li class="tag-list-more inline-block">
+            <button
+              onClick={toggleTags}
+              aria-expanded={expanded}
+              class="relative inline-block h-7 leading-7 px-3 bg-slate-500 rounded-full text-white text-xs no-underline transition duration-200 hover:bg-gray-700"
+            >
+              {expanded ? "タグを隠す" : "タグを表示"}
+            </button>
+          </li>
         </ul>
       </nav>
     </aside>

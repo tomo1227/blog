@@ -89,6 +89,7 @@ export default jsxRenderer(({ children, frontmatter, title, entryName }) => {
           />
         )}
         <Script src="/app/assets/theme.ts" />
+        <Script src="/app/assets/header.ts" />
         <Script src="/app/client.ts" />
         <Style />
         <Link href="/app/assets/styles/tailwind.css" rel="stylesheet" />
@@ -99,7 +100,12 @@ export default jsxRenderer(({ children, frontmatter, title, entryName }) => {
         <link rel="apple-touch-icon" href="/static/assets/apple-touch-icon.png" />
         <link rel="manifest" href="/static/assets/site.webmanifest" />
         <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin="anonymous" />
-        <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin="anonymous" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        />
       </head>
       {/* Google tag (gtag.js) */}
       <script

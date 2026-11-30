@@ -6,12 +6,59 @@
 @import "tailwindcss" source("../../../app");
 /* @config "../../../tailwind.config.js"; */
 @custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "IBM Plex Sans JP", "Hiragino Kaku Gothic ProN", "Noto Sans JP", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, "IBM Plex Mono", monospace;
+}
+
 html {
   @apply text-slate-800;
 }
 
+/* アンカージャンプ時にスティッキーヘッダーと被らないよう余白を確保 */
+html {
+  scroll-padding-top: 76px;
+}
+
 body {
   @apply dark:text-gray-100;
+}
+
+/* 下スクロール中はヘッダーを隠し、上スクロールで再表示(app/assets/header.ts で data-header-hidden を切替) */
+header[data-header-hidden] {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+/* タグ一覧の表示数はCSSで制御し、SSRとhydration後の見た目を一致させる(ちらつき防止) */
+#side-tag-bar .tag-list > li:nth-child(n + 5):not(.tag-list-more) {
+  display: none;
+}
+
+#side-tag-bar .tag-list-more {
+  display: block;
+}
+
+@media screen and (min-width: 551px) {
+  #side-tag-bar .tag-list > li:nth-child(n + 5):nth-child(-n + 6) {
+    display: block;
+  }
+}
+
+@media screen and (min-width: 1201px) {
+  #side-tag-bar .tag-list > li:nth-child(n + 5):not(.tag-list-more) {
+    display: block;
+  }
+
+  #side-tag-bar .tag-list-more {
+    display: none;
+  }
+}
+
+/* タグを表示ボタン押下時は全タグを表示する */
+#side-tag-bar .tag-list.expanded > li:nth-child(n + 5):not(.tag-list-more) {
+  display: block;
 }
 
 @media screen and (max-width: 1170px) {
@@ -37,4 +84,13 @@ body {
     display: flex;
     @apply m-0;
   }
+}
+
+/* ページ全体のスクロールバーを非表示(スクロール自体は可能) */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
