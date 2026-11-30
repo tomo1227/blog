@@ -5,7 +5,7 @@ type Props = {
 };
 export const Header = (props: Props) => {
   const actionLink =
-    "inline-flex h-11 w-11 items-center justify-center rounded-md bg-white text-slate-600 shadow-xs transition-colors duration-200 hover:bg-slate-100 hover:text-blue-700 focus-visible:bg-slate-100 focus-visible:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:bg-zinc-700/40 dark:text-slate-300 dark:hover:bg-zinc-600/40 dark:hover:text-blue-400 dark:focus-visible:bg-zinc-600/40 dark:focus-visible:text-blue-400 dark:focus-visible:outline-blue-400";
+    "inline-flex h-11 w-11 items-center justify-center rounded-md bg-white text-slate-600 shadow-md transition-colors duration-200 hover:bg-slate-100 hover:text-blue-700 focus-visible:bg-slate-100 focus-visible:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:bg-zinc-600/50 dark:text-slate-300 dark:shadow-md dark:shadow-black/40 dark:hover:bg-zinc-600/70 dark:hover:text-blue-400 dark:focus-visible:bg-zinc-600/70 dark:focus-visible:text-blue-400 dark:focus-visible:outline-blue-400";
 
   const iconClass = "h-[18px] w-[18px]";
 
