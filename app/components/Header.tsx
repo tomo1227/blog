@@ -10,7 +10,7 @@ export const Header = (props: Props) => {
   const iconClass = "h-[18px] w-[18px]";
 
   return (
-    <header class="w-full border-b border-gray-300 py-1.5 dark:border-gray-500 dark:text-gray-100">
+    <header class="sticky top-0 z-40 w-full -mx-2 px-2 bg-[#fbf9f2] dark:bg-zinc-800 border-b border-gray-300 py-1.5 dark:border-gray-500 dark:text-gray-100 transition-transform duration-300 ease-out">
       <div class="mx-auto flex w-full max-w-[780px] items-center justify-between px-6 max-md:px-2 min-[1171px]:max-w-none min-[1171px]:px-12">
         <a href="/" class="flex items-center">
           <p class="text-lg font-semibold leading-none tracking-tight text-slate-800 dark:text-slate-100">

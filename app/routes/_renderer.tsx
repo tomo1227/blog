@@ -89,6 +89,7 @@ export default jsxRenderer(({ children, frontmatter, title, entryName }) => {
           />
         )}
         <Script src="/app/assets/theme.ts" />
+        <Script src="/app/assets/header.ts" />
         <Script src="/app/client.ts" />
         <Style />
         <Link href="/app/assets/styles/tailwind.css" rel="stylesheet" />
