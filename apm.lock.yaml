@@ -10,6 +10,8 @@ dependencies:
   version: 2.0.0
   package_type: marketplace_plugin
   content_hash: sha256:3b4487ef7290c8b127788437b7113366048a6cbd8fc6a3e34ae83bec17d30a20
+  skill_subset:
+  - '*'
   declared_license: MIT
   carried_licenses:
   - path: .apm/skills/accessibility/LICENSE
@@ -84,15 +86,6 @@ dependencies:
   - path: skills/web-quality-audit/LICENSE
     source: LICENSE
     hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
-  native_plugin:
-    name: web-quality-skills
-    root: .agents/plugins/web-quality-skills
-    fingerprint: sha256:fdc2742e02ae91f60d0afcc3c7cd504d845607c4b4ea799c45094adbff548f72
-    marketplace:
-      name: apm-p-15d25ca4
-      path: ./.agents/plugins
-  native_declared:
-  - copilot
 - repo_url: anthropics/skills
   name: frontend-design
   host: github.com
@@ -165,7 +158,74 @@ dependencies:
   resolved_commit: 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64
   version: 2.14.29
   package_type: marketplace_plugin
+  deployed_files:
+  - .agents/skills/ai-seo
+  - .agents/skills/ai-seo/LICENSE
+  - .agents/skills/ai-seo/SKILL.md
+  - .agents/skills/ai-seo/evals/evals.json
+  - .agents/skills/ai-seo/references/agent-defaults.md
+  - .agents/skills/ai-seo/references/agent-readiness.md
+  - .agents/skills/ai-seo/references/ai-attribution.md
+  - .agents/skills/ai-seo/references/answer-accuracy.md
+  - .agents/skills/ai-seo/references/citations-vs-recommendations.md
+  - .agents/skills/ai-seo/references/content-patterns.md
+  - .agents/skills/ai-seo/references/content-types.md
+  - .agents/skills/ai-seo/references/format-volatility.md
+  - .agents/skills/ai-seo/references/linkedin-ai-citations.md
+  - .agents/skills/ai-seo/references/multilingual-and-commerce.md
+  - .agents/skills/ai-seo/references/okf.md
+  - .agents/skills/ai-seo/references/platform-ranking-factors.md
+  - .agents/skills/ai-seo/references/positioning-and-consensus.md
+  - .agents/skills/ai-seo/references/prompt-portfolio.md
+  - .agents/skills/ai-seo/references/youtube-ai-citations.md
+  - .agents/skills/content-strategy
+  - .agents/skills/content-strategy/LICENSE
+  - .agents/skills/content-strategy/SKILL.md
+  - .agents/skills/content-strategy/evals/evals.json
+  - .agents/skills/content-strategy/references/content-distribution.md
+  - .agents/skills/content-strategy/references/headless-cms.md
+  - .agents/skills/copy-editing
+  - .agents/skills/copy-editing/LICENSE
+  - .agents/skills/copy-editing/SKILL.md
+  - .agents/skills/copy-editing/evals/evals.json
+  - .agents/skills/copy-editing/references/checklist.md
+  - .agents/skills/copy-editing/references/content-refresh.md
+  - .agents/skills/copy-editing/references/plain-english-alternatives.md
+  deployed_file_hashes:
+    .agents/skills/ai-seo/LICENSE: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+    .agents/skills/ai-seo/SKILL.md: sha256:1eb9e2c4d35adc3b98e10703c03909a92d2e45244095287f88e023ce7c307024
+    .agents/skills/ai-seo/evals/evals.json: sha256:3824a16a8a8179ac69d40df5148560ad57421b05433b2c78fd191c7ea0a013b6
+    .agents/skills/ai-seo/references/agent-defaults.md: sha256:4f009f323b381553961914bf7d67755ee3c178dd10f1570f61fe306cd0054b21
+    .agents/skills/ai-seo/references/agent-readiness.md: sha256:2d2d3b47c4efa6151bd463f8bdbd346101d7e9606946d7479f97aeb694cc7561
+    .agents/skills/ai-seo/references/ai-attribution.md: sha256:accaf004e50fd92d16e5e1b57ce0aa5f5c0f88d1ba7bb2ce6939de29fe3e1728
+    .agents/skills/ai-seo/references/answer-accuracy.md: sha256:9c9115a720c6891fc7e0122d465ed38643170b026fa461de5971feb642f0da57
+    .agents/skills/ai-seo/references/citations-vs-recommendations.md: sha256:90adc950592b24d8ebd46460ef7ada6a2c4df0f4e4752903c93341cbe182b919
+    .agents/skills/ai-seo/references/content-patterns.md: sha256:07ac95563bf96fdefc2dc0513908c8cf0241dfbf4d90ce61f9b4fbe8ed628d65
+    .agents/skills/ai-seo/references/content-types.md: sha256:2323104990cb3057f3ce135c2b7bac71e5369992d5aeb24cec009c8f6d841d0b
+    .agents/skills/ai-seo/references/format-volatility.md: sha256:235858ee4d820dd0b89d3c7ffc65f4f59c7904f63feef7d2fff78cc6818caddf
+    .agents/skills/ai-seo/references/linkedin-ai-citations.md: sha256:2bd191703b543fc5f3ae36f5e367ed6d5504ad38e7446797cd3c5fe23ababd4b
+    .agents/skills/ai-seo/references/multilingual-and-commerce.md: sha256:5d65db4b85c9c257f4d052a9b3b65bb2f72af140076e2b2dc4cf7dd34d111057
+    .agents/skills/ai-seo/references/okf.md: sha256:4abcab5b8ee90b63c5d09c98387a8ec3cdb8f5df33e75d3b4b91eb817283bfd8
+    .agents/skills/ai-seo/references/platform-ranking-factors.md: sha256:82951391c75008b01d6025e591d8141f222cbb578054727f685cfb8178e5e49a
+    .agents/skills/ai-seo/references/positioning-and-consensus.md: sha256:b7618247e57a4560c3785155c34de77adc232784b7dd91b2c44a77a73617b9b4
+    .agents/skills/ai-seo/references/prompt-portfolio.md: sha256:8891f4e747d4eb17a4a2f1d075a081d4261a6084eaa1e9fdb862ed09ebb505c0
+    .agents/skills/ai-seo/references/youtube-ai-citations.md: sha256:eee24cd9f377db5f59933c775a740f5ff7ece9f238b051157ba72531d9507a99
+    .agents/skills/content-strategy/LICENSE: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+    .agents/skills/content-strategy/SKILL.md: sha256:6bc1c8df711a6c9466e312dca9c99a895bd76989b7a52d0f39dca340db3bc5f5
+    .agents/skills/content-strategy/evals/evals.json: sha256:10167e7125ee77cbabe4f03953750dd99ea147f7461027fdbb0cf8e089e5506d
+    .agents/skills/content-strategy/references/content-distribution.md: sha256:1861a1aab0627ab29c279000879a9889242da1ba85e677acdc759c66a6241778
+    .agents/skills/content-strategy/references/headless-cms.md: sha256:efc796ae9596d1efcb876683db2d9b7c10c83e76e1cb69e527097907d5b4fc3f
+    .agents/skills/copy-editing/LICENSE: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+    .agents/skills/copy-editing/SKILL.md: sha256:ef6bf9e792edac9ff524576a7eea6980fd13e605e5561736b045136341cde63e
+    .agents/skills/copy-editing/evals/evals.json: sha256:cc18c9f51094058759267d465cfcc50da65f248f66b923326781aa642d622ca7
+    .agents/skills/copy-editing/references/checklist.md: sha256:4cf94c922286223681fc53721fcc65ae7299f1e36e797e7397d369d674580c60
+    .agents/skills/copy-editing/references/content-refresh.md: sha256:ba73cdf278fe6b552eee27eb1452494f11f9d17ef67d720657e0982f76fb961b
+    .agents/skills/copy-editing/references/plain-english-alternatives.md: sha256:df4f820d4c63ae8a517c64a243c101658352cd07d002355bf3c97de0a00f3775
   content_hash: sha256:6cd06de6f3996ee819f5e9c089cbc6f33afe1a34ccfc3e918ca8ec2537c596bc
+  skill_subset:
+  - ai-seo
+  - content-strategy
+  - copy-editing
   declared_license: MIT
   carried_licenses:
   - path: .apm/skills/ab-testing/LICENSE
@@ -486,15 +546,6 @@ dependencies:
   - path: skills/video/LICENSE
     source: LICENSE
     hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
-  native_plugin:
-    name: marketing-skills
-    root: .agents/plugins/marketing-skills
-    fingerprint: sha256:c63961c71b602926c2a72459ab1a546baa5d9ea2511ac93c355a035eb0a3585f
-    marketplace:
-      name: apm-p-15d25ca4
-      path: ./.agents/plugins
-  native_declared:
-  - copilot
 - repo_url: github/awesome-copilot
   name: git-commit
   host: github.com
@@ -864,6 +915,294 @@ dependencies:
     source: LICENSE
     hash: sha256:02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812
 deployments:
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:1eb9e2c4d35adc3b98e10703c03909a92d2e45244095287f88e023ce7c307024
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/evals/evals.json
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:3824a16a8a8179ac69d40df5148560ad57421b05433b2c78fd191c7ea0a013b6
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/references/agent-defaults.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:4f009f323b381553961914bf7d67755ee3c178dd10f1570f61fe306cd0054b21
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/references/agent-readiness.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:2d2d3b47c4efa6151bd463f8bdbd346101d7e9606946d7479f97aeb694cc7561
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/references/ai-attribution.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:accaf004e50fd92d16e5e1b57ce0aa5f5c0f88d1ba7bb2ce6939de29fe3e1728
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/references/answer-accuracy.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:9c9115a720c6891fc7e0122d465ed38643170b026fa461de5971feb642f0da57
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/references/citations-vs-recommendations.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:90adc950592b24d8ebd46460ef7ada6a2c4df0f4e4752903c93341cbe182b919
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/references/content-patterns.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:07ac95563bf96fdefc2dc0513908c8cf0241dfbf4d90ce61f9b4fbe8ed628d65
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/references/content-types.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:2323104990cb3057f3ce135c2b7bac71e5369992d5aeb24cec009c8f6d841d0b
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/references/format-volatility.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:235858ee4d820dd0b89d3c7ffc65f4f59c7904f63feef7d2fff78cc6818caddf
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/references/linkedin-ai-citations.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:2bd191703b543fc5f3ae36f5e367ed6d5504ad38e7446797cd3c5fe23ababd4b
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/references/multilingual-and-commerce.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:5d65db4b85c9c257f4d052a9b3b65bb2f72af140076e2b2dc4cf7dd34d111057
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/references/okf.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:4abcab5b8ee90b63c5d09c98387a8ec3cdb8f5df33e75d3b4b91eb817283bfd8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/references/platform-ranking-factors.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:82951391c75008b01d6025e591d8141f222cbb578054727f685cfb8178e5e49a
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/references/positioning-and-consensus.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:b7618247e57a4560c3785155c34de77adc232784b7dd91b2c44a77a73617b9b4
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/references/prompt-portfolio.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:8891f4e747d4eb17a4a2f1d075a081d4261a6084eaa1e9fdb862ed09ebb505c0
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ai-seo/references/youtube-ai-citations.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:eee24cd9f377db5f59933c775a740f5ff7ece9f238b051157ba72531d9507a99
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/content-strategy
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/content-strategy/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/content-strategy/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:6bc1c8df711a6c9466e312dca9c99a895bd76989b7a52d0f39dca340db3bc5f5
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/content-strategy/evals/evals.json
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:10167e7125ee77cbabe4f03953750dd99ea147f7461027fdbb0cf8e089e5506d
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/content-strategy/references/content-distribution.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:1861a1aab0627ab29c279000879a9889242da1ba85e677acdc759c66a6241778
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/content-strategy/references/headless-cms.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:efc796ae9596d1efcb876683db2d9b7c10c83e76e1cb69e527097907d5b4fc3f
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/copy-editing
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/copy-editing/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/copy-editing/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:ef6bf9e792edac9ff524576a7eea6980fd13e605e5561736b045136341cde63e
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/copy-editing/evals/evals.json
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:cc18c9f51094058759267d465cfcc50da65f248f66b923326781aa642d622ca7
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/copy-editing/references/checklist.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:4cf94c922286223681fc53721fcc65ae7299f1e36e797e7397d369d674580c60
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/copy-editing/references/content-refresh.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:ba73cdf278fe6b552eee27eb1452494f11f9d17ef67d720657e0982f76fb961b
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/copy-editing/references/plain-english-alternatives.md
+  runtime: null
+  scope: project
+  owners:
+  - coreyhaines31/marketingskills
+  active_owner: coreyhaines31/marketingskills
+  content_hash: sha256:df4f820d4c63ae8a517c64a243c101658352cd07d002355bf3c97de0a00f3775
 - kind: project-relative
   target: copilot
   value: .agents/skills/frameworks-on-cloudflare

@@ -21,8 +21,13 @@ dependencies:
     - cloudflare/skills/skills/frameworks-on-cloudflare
 
     # Marketing/SEO
-    - coreyhaines31/marketingskills
-    - addyosmani/web-quality-skills
+    - git: github.com/coreyhaines31/marketingskills
+      skills:
+        - content-strategy
+        - copy-editing
+        - ai-seo
+    - git: github.com/addyosmani/web-quality-skills
+      skills: ["*"]
   mcp: []
 # apm pack に含めるローカルコンテンツ
 includes: []
