@@ -6,6 +6,9 @@
 
 ## Usage
 
+ビルドには Node.js 22.22.2 以上の22系、24.15.0 以上の24系、または26系以降が必要（jsdom の要件）。
+Cloudflare Pages のビルド用 Node.js は `wrangler.toml` の `NODE_VERSION` で指定する。
+
 Dev-Containerを立ち上げて、コンテナ内で以下のコマンドを叩く。
 
 ```sh
