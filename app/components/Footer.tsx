@@ -1,8 +1,28 @@
+const actionLink =
+  "inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-500 transition-colors duration-200 hover:bg-slate-100/80 hover:text-blue-700 focus-visible:bg-slate-100/80 focus-visible:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:text-slate-400 dark:hover:bg-zinc-700/40 dark:hover:text-blue-400 dark:focus-visible:bg-zinc-700/40 dark:focus-visible:text-blue-400 dark:focus-visible:outline-blue-400";
+
 export const Footer = () => (
   <footer class="flex flex-col items-center gap-3 my-6 mt-auto">
     <div class="flex items-center gap-2">
       <a
-        class="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-500 transition-colors duration-200 hover:bg-slate-100/80 hover:text-blue-700 focus-visible:bg-slate-100/80 focus-visible:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:text-slate-400 dark:hover:bg-zinc-700/40 dark:hover:text-blue-400 dark:focus-visible:bg-zinc-700/40 dark:focus-visible:text-blue-400 dark:focus-visible:outline-blue-400"
+        class={actionLink}
+        href={import.meta.env.PROD ? "/rss.xml" : "/rss"}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="RSSフィード"
+      >
+        <svg
+          class="h-[18px] w-[18px]"
+          fill="currentColor"
+          viewBox="0 0 512 512"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path d="M368 448Q366 364 327 295 288 226 220 186 151 145 64 144L64 64Q171 66 258 116 345 166 396 253 446 339 448 448L368 448ZM232 448Q229 373 184 328 138 282 64 280L64 200Q133 202 189 234 245 265 278 321 310 376 312 448L232 448ZM112 448Q92 448 78 434 64 420 64 400 64 380 78 366 92 352 112 352 132 352 146 366 160 380 160 400 160 420 146 434 132 448 112 448Z" />
+        </svg>
+      </a>
+      <a
+        class={actionLink}
         href="https://www.instagram.com/tomomon1227"
         target="_blank"
         rel="noopener noreferrer"
@@ -18,7 +38,7 @@ export const Footer = () => (
         </svg>
       </a>
       <a
-        class="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-500 transition-colors duration-200 hover:bg-slate-100/80 hover:text-blue-700 focus-visible:bg-slate-100/80 focus-visible:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:text-slate-400 dark:hover:bg-zinc-700/40 dark:hover:text-blue-400 dark:focus-visible:bg-zinc-700/40 dark:focus-visible:text-blue-400 dark:focus-visible:outline-blue-400"
+        class={actionLink}
         href="https://x.com/tomomon1227"
         target="_blank"
         rel="noopener noreferrer"
