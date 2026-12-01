@@ -26,6 +26,21 @@ export default createRoute((c) => {
 
 ${blogUrl} で公開。以下は全記事の一覧。
 
+## 著者について
+
+- Name: Tomoki Ota
+- Site: https://tomomon.jp
+- X: https://x.com/tomomon1227
+- GitHub: https://github.com/tomo1227
+- Qiita: https://qiita.com/twrcd1227
+- Speaker Deck: https://speakerdeck.com/tomo1227
+- Bio: フルスタックエンジニア。Goが好き。趣味はカメラと旅行です。
+
+## 最終更新
+
+- Generated: ${new Date().toISOString().slice(0, 10)}
+- 記事数: ${posts.length}件
+
 ${postSections}
 
 ## その他のリソース

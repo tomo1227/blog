@@ -4,8 +4,9 @@ import { ssgParams } from "hono/ssg";
 import { getPostsByPageFilteredByTag, getTags, getTotalPagesFilteredByTag } from "../../../../components/feature/blogs/sorts";
 import { ArticleListItem } from "../../../../components/feature/blogs/ArticleListItems";
 import Pagination from "../../../../components/parts/Pagination";
+import { BLOG_TITLE, POSTS_PER_PAGE } from "../../../../constants";
 
-const pageSize = 10;
+const pageSize = POSTS_PER_PAGE;
 
 export default createRoute(
   ssgParams(async () => {
@@ -37,6 +38,7 @@ export default createRoute(
 
     return c.render(
       <div class="mt-6 flex flex-col">
+        <h1 class="sr-only">{tag} の記事一覧</h1>
         {posts.map((post) => (
           <ArticleListItem
             title={post.frontmatter.title}
@@ -52,7 +54,11 @@ export default createRoute(
           ariaLabel={`タグ ${tag} のページ送り`}
         />
         <div class="h-8" />
-      </div>
+      </div>,
+      {
+        title: `${tag} の記事一覧 ${currentPage + 1}ページ目`,
+        description: `「${tag}」タグの記事一覧の${currentPage + 1}ページ目です。${BLOG_TITLE}の${tag}に関する技術記事をすべて読めます。`,
+      }
     );
   }
 );

@@ -16,8 +16,13 @@ export default async function generatedRssFeed() {
     description: "Tomoki Otaのテックブログ",
     id: DEV_BLOG_URL,
     link: baseUrl,
+    language: "ja",
     copyright: "© 2024 Tomoki Ota's Blog. All rights reserved.",
     updated: date,
+    author: {
+      name: "Tomoki Ota",
+      link: "https://tomomon.jp",
+    },
     // feedLinks: {
     //   rss2: `${DEV_BLOG_URL}/rss/feed.xml`,
     //   json: `${DEV_BLOG_URL}/rss/feed.json`,
@@ -31,7 +36,11 @@ export default async function generatedRssFeed() {
       description: post.frontmatter.description,
       link: `${DEV_BLOG_URL}/posts/${post.entryName}`,
       date: new Date(post.frontmatter.createdDate),
+      ...(post.frontmatter.updatedDate
+        ? { modified: new Date(post.frontmatter.updatedDate) }
+        : {}),
     });
+    post.frontmatter.tags.forEach((tag) => feed.addCategory(tag));
   });
   return feed.rss2();
   // fs.mkdirSync("/static/rss", { recursive: true });

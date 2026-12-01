@@ -3,8 +3,9 @@ import { getPostsByPageFilteredByTag, getPostsFilteredByTag, getTags, getTotalPa
 import { ssgParams } from "hono/ssg";
 import { ArticleListItem } from "../../components/feature/blogs/ArticleListItems";
 import Pagination from "../../components/parts/Pagination";
+import { BLOG_TITLE, POSTS_PER_PAGE } from "../../constants";
 
-const pageSize = 10;
+const pageSize = POSTS_PER_PAGE;
 
 export default createRoute(
   ssgParams(async () => {
@@ -53,7 +54,11 @@ export default createRoute(
           />
           <div class="h-8" />
         </div>
-      </div>
+      </div>,
+      {
+        title: `${tag} の記事一覧`,
+        description: `「${tag}」タグの記事一覧です。${BLOG_TITLE}の${tag}に関する技術記事をすべて読めます。`,
+      }
     );
   }
 );
