@@ -3,4 +3,4 @@ compatibility_date = "2024-11-04"
 pages_build_output_dir = "./dist"
 
 [vars]
-NODE_VERSION = "22.14.0"
+NODE_VERSION = "22.22.2"
