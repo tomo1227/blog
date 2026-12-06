@@ -405,5 +405,5 @@ body {
 
 - [Google Search Central](https://developers.google.com/search)
 - [Schema.org](https://schema.org/)
-- [Core Web Vitals](../../../apm_modules/addyosmani/web-quality-skills/skills/core-web-vitals/SKILL.md)
-- [Web Quality Audit](../../../apm_modules/addyosmani/web-quality-skills/skills/web-quality-audit/SKILL.md)
+- [Core Web Vitals](../core-web-vitals/SKILL.md)
+- [Web Quality Audit](../web-quality-audit/SKILL.md)
