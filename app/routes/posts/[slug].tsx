@@ -9,7 +9,6 @@ import {
   getPosts,
 } from "../../components/feature/blogs/sorts";
 import { Profile } from "../../components/parts/Profile";
-import { XIcon } from "../../components/parts/icons";
 import ShareButtons from "../../islands/ShareButtons";
 
 const parser = new Parser(jaModel);
