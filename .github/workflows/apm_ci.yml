@@ -3,7 +3,21 @@ on:
   push:
     branches:
       - main
+    paths:
+      - '.github/workflows/apm_ci.yml'
+      - '.apm/**'
+      - '.agents/skills/**'
+      - 'apm.yml'
+      - 'apm.lock.yaml'
+      - 'makefile'
   pull_request:
+    paths:
+      - '.github/workflows/apm_ci.yml'
+      - '.apm/**'
+      - '.agents/skills/**'
+      - 'apm.yml'
+      - 'apm.lock.yaml'
+      - 'makefile'
   workflow_dispatch:
 permissions:
   contents: read
