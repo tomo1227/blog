@@ -57,7 +57,7 @@
     "hono": "^4.13.23",
     "honox": "^0.1.63",
     "mermaid": "^12.4.0",
-    "playwright": "^1.65.1"
+    "playwright": "^1.65.2"
   },
   "patchedDependencies": {
     "honox@0.1.62": "patches/honox@0.1.62.patch"
