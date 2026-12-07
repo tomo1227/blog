@@ -1,5 +1,5 @@
 lockfile_version: '4'
-apm_version: 0.39.2
+apm_version: 0.39.4
 manifest_targets:
 - copilot
 dependencies:
@@ -9,6 +9,58 @@ dependencies:
   resolved_commit: afa8da942115f2961fdbfa80807ea0b232ff6c00
   version: 2.0.0
   package_type: marketplace_plugin
+  deployed_files:
+  - .agents/skills/accessibility
+  - .agents/skills/accessibility/LICENSE
+  - .agents/skills/accessibility/SKILL.md
+  - .agents/skills/accessibility/references/A11Y-PATTERNS.md
+  - .agents/skills/accessibility/references/WCAG.md
+  - .agents/skills/best-practices
+  - .agents/skills/best-practices/LICENSE
+  - .agents/skills/best-practices/SKILL.md
+  - .agents/skills/best-practices/references/SECURITY.md
+  - .agents/skills/core-web-vitals
+  - .agents/skills/core-web-vitals/LICENSE
+  - .agents/skills/core-web-vitals/SKILL.md
+  - .agents/skills/core-web-vitals/references/CLS.md
+  - .agents/skills/core-web-vitals/references/INP.md
+  - .agents/skills/core-web-vitals/references/LCP.md
+  - .agents/skills/performance
+  - .agents/skills/performance/LICENSE
+  - .agents/skills/performance/SKILL.md
+  - .agents/skills/performance/references/MEASUREMENT.md
+  - .agents/skills/performance/references/RUM.md
+  - .agents/skills/seo
+  - .agents/skills/seo/LICENSE
+  - .agents/skills/seo/SKILL.md
+  - .agents/skills/seo/references/STRUCTURED-DATA.md
+  - .agents/skills/web-quality-audit
+  - .agents/skills/web-quality-audit/LICENSE
+  - .agents/skills/web-quality-audit/SKILL.md
+  - .agents/skills/web-quality-audit/scripts/analyze.sh
+  deployed_file_hashes:
+    .agents/skills/accessibility/LICENSE: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+    .agents/skills/accessibility/SKILL.md: sha256:267fb2a0707d6142f2871f22688203a42ba21291a2aa200fb740936e41362b5d
+    .agents/skills/accessibility/references/A11Y-PATTERNS.md: sha256:f10e238dd4dd3c4f51134c2056bc02d3dd4f8fb6ccc9145c2c1ba7aab4d58140
+    .agents/skills/accessibility/references/WCAG.md: sha256:16683e025e3833d931c9d880645d98a448827f97e10189b6c8f12c832e7a2361
+    .agents/skills/best-practices/LICENSE: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+    .agents/skills/best-practices/SKILL.md: sha256:9d1f10a08cd7a94176ce160ec860dbd3ecfadad75d46546001883f1f907c5c3e
+    .agents/skills/best-practices/references/SECURITY.md: sha256:af021e5db37e921c79b8807d63e1cfc02dcf63614d2806cfba04ba44a1366178
+    .agents/skills/core-web-vitals/LICENSE: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+    .agents/skills/core-web-vitals/SKILL.md: sha256:731aa78c0347e8b3e191b75962175bee058ce73817278e610ac0fe546e685914
+    .agents/skills/core-web-vitals/references/CLS.md: sha256:c4fa0cd6311720b413018471a6ac9240e87db52af3b6e306ffb6684491f15898
+    .agents/skills/core-web-vitals/references/INP.md: sha256:7d40cf6053e9bb8a8a77e02da7c6b25aa8e6c1c092b48d8f9c8f30e9b25cf3a7
+    .agents/skills/core-web-vitals/references/LCP.md: sha256:522054d44b7a55409cbde511e8d365f7fa52399dd1e72b8d6b44a92ecddca81f
+    .agents/skills/performance/LICENSE: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+    .agents/skills/performance/SKILL.md: sha256:b0c220185d88c61f7770eb127d8facf86c86d2dd1fd82b86e15a4965a0137265
+    .agents/skills/performance/references/MEASUREMENT.md: sha256:128f6f20c6c8fb55fcccd8b259cf680811022cf262dc55b03e9d623bcb555a99
+    .agents/skills/performance/references/RUM.md: sha256:a2bdf660ecb23098afbadfb83254d39cef10c0da82938225f61271bad3f81b19
+    .agents/skills/seo/LICENSE: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+    .agents/skills/seo/SKILL.md: sha256:57cd16566c2c706186b643644dec2884da89c42f296843364c65a40a4d566ae6
+    .agents/skills/seo/references/STRUCTURED-DATA.md: sha256:3e03876f41d223c89dfdbc0a0fe3668454e5d8819aad5379f4541fbf0bd67e17
+    .agents/skills/web-quality-audit/LICENSE: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+    .agents/skills/web-quality-audit/SKILL.md: sha256:1903cfb4dcba987d50dc7a51f6c19ec43830ff924c2c8f78979d8775fbe20f91
+    .agents/skills/web-quality-audit/scripts/analyze.sh: sha256:b1b28663af412f746baf5008618e3ae798e322b10ff5ab7ae1830826a6d8e4e2
   content_hash: sha256:3b4487ef7290c8b127788437b7113366048a6cbd8fc6a3e34ae83bec17d30a20
   skill_subset:
   - '*'
@@ -917,6 +969,51 @@ dependencies:
 deployments:
 - kind: project-relative
   target: copilot
+  value: .agents/skills/accessibility
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/accessibility/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/accessibility/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:267fb2a0707d6142f2871f22688203a42ba21291a2aa200fb740936e41362b5d
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/accessibility/references/A11Y-PATTERNS.md
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:f10e238dd4dd3c4f51134c2056bc02d3dd4f8fb6ccc9145c2c1ba7aab4d58140
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/accessibility/references/WCAG.md
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:16683e025e3833d931c9d880645d98a448827f97e10189b6c8f12c832e7a2361
+- kind: project-relative
+  target: copilot
   value: .agents/skills/ai-seo
   runtime: null
   scope: project
@@ -1088,6 +1185,42 @@ deployments:
   content_hash: sha256:eee24cd9f377db5f59933c775a740f5ff7ece9f238b051157ba72531d9507a99
 - kind: project-relative
   target: copilot
+  value: .agents/skills/best-practices
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/best-practices/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/best-practices/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:9d1f10a08cd7a94176ce160ec860dbd3ecfadad75d46546001883f1f907c5c3e
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/best-practices/references/SECURITY.md
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:af021e5db37e921c79b8807d63e1cfc02dcf63614d2806cfba04ba44a1366178
+- kind: project-relative
+  target: copilot
   value: .agents/skills/content-strategy
   runtime: null
   scope: project
@@ -1203,6 +1336,60 @@ deployments:
   - coreyhaines31/marketingskills
   active_owner: coreyhaines31/marketingskills
   content_hash: sha256:df4f820d4c63ae8a517c64a243c101658352cd07d002355bf3c97de0a00f3775
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/core-web-vitals
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/core-web-vitals/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/core-web-vitals/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:731aa78c0347e8b3e191b75962175bee058ce73817278e610ac0fe546e685914
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/core-web-vitals/references/CLS.md
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:c4fa0cd6311720b413018471a6ac9240e87db52af3b6e306ffb6684491f15898
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/core-web-vitals/references/INP.md
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:7d40cf6053e9bb8a8a77e02da7c6b25aa8e6c1c092b48d8f9c8f30e9b25cf3a7
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/core-web-vitals/references/LCP.md
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:522054d44b7a55409cbde511e8d365f7fa52399dd1e72b8d6b44a92ecddca81f
 - kind: project-relative
   target: copilot
   value: .agents/skills/frameworks-on-cloudflare
@@ -1905,6 +2092,87 @@ deployments:
   - pbakaus/impeccable/plugin/skills/impeccable
   active_owner: pbakaus/impeccable/plugin/skills/impeccable
   content_hash: sha256:bb36665889124a0b6e15f16045265737449c3bdcf2712cdb08af3cfa01563e2b
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/performance
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/performance/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/performance/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:b0c220185d88c61f7770eb127d8facf86c86d2dd1fd82b86e15a4965a0137265
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/performance/references/MEASUREMENT.md
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:128f6f20c6c8fb55fcccd8b259cf680811022cf262dc55b03e9d623bcb555a99
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/performance/references/RUM.md
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:a2bdf660ecb23098afbadfb83254d39cef10c0da82938225f61271bad3f81b19
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/seo
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/seo/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/seo/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:57cd16566c2c706186b643644dec2884da89c42f296843364c65a40a4d566ae6
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/seo/references/STRUCTURED-DATA.md
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:3e03876f41d223c89dfdbc0a0fe3668454e5d8819aad5379f4541fbf0bd67e17
 - kind: project-relative
   target: copilot
   value: .agents/skills/ui-ux-pro-max
@@ -2670,6 +2938,42 @@ deployments:
   - nextlevelbuilder/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max
   active_owner: nextlevelbuilder/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max
   content_hash: sha256:78afcf554f71644cf6c2c5201fba6fded1c77c4a8e362376cf4826720374ae65
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/web-quality-audit
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/web-quality-audit/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/web-quality-audit/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:1903cfb4dcba987d50dc7a51f6c19ec43830ff924c2c8f78979d8775fbe20f91
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/web-quality-audit/scripts/analyze.sh
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/web-quality-skills
+  active_owner: addyosmani/web-quality-skills
+  content_hash: sha256:b1b28663af412f746baf5008618e3ae798e322b10ff5ab7ae1830826a6d8e4e2
 - kind: project-relative
   target: copilot
   value: .agents/skills/workers-best-practices

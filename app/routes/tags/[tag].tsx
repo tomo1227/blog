@@ -1,5 +1,5 @@
 import { createRoute } from "honox/factory";
-import { getPostsByPageFilteredByTag, getPostsFilteredByTag, getTags, getTotalPagesFilteredByTag } from "../../components/feature/blogs/sorts";
+import { getPostsByPageFilteredByTag, getTags, getTotalPagesFilteredByTag } from "../../components/feature/blogs/sorts";
 import { ssgParams } from "hono/ssg";
 import { ArticleListItem } from "../../components/feature/blogs/ArticleListItems";
 import Pagination from "../../components/parts/Pagination";

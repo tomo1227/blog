@@ -29,6 +29,19 @@ bunx --bun vite
 
 http://localhost:3001/ (もしくは、自分で指定したポート) を開く
 
+## CI
+
+CI は lint、主要ルートのスモークテスト、静的サイトのビルドを実行する。
+ローカルでも同じチェックを実行できる。
+
+```sh
+make ci
+bun run lint
+bunx playwright install chromium
+bun run test
+make build
+```
+
 ## Emoji
 
 記事のアイコンは以下のサイトから取得する。

@@ -3,11 +3,62 @@ on:
   push:
     branches:
       - main
+    paths:
+      - '.github/workflows/ci.yml'
+      - 'app/**'
+      - 'patches/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'bun.lock'
+      - 'makefile'
+      - 'package.json'
+      - 'postcss.config.js'
+      - 'tailwind.config.js'
+      - 'tsconfig.json'
+      - 'vite.config.ts'
+      - 'wrangler.toml'
   pull_request:
+    paths:
+      - '.github/workflows/ci.yml'
+      - 'app/**'
+      - 'patches/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'bun.lock'
+      - 'makefile'
+      - 'package.json'
+      - 'postcss.config.js'
+      - 'tailwind.config.js'
+      - 'tsconfig.json'
+      - 'vite.config.ts'
+      - 'wrangler.toml'
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   run-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+      - name: Install dependencies
+        run: make ci
+      - name: Lint
+        run: bun run lint
+      - name: Install Chromium
+        run: bunx playwright install --with-deps chromium
+      - name: Test Hono routes
+        run: bun run test
+      - name: Build static site
+        run: make build

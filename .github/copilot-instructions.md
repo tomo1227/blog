@@ -2,7 +2,7 @@
 
 When generating git commit messages:
 
-- Format: `tag: message`
+- Format: `tag(scop): message`
 - Use one of these tags:
   - feat: 機能追加・更新
   - fix: バグ修正
