@@ -26,7 +26,7 @@
     "@types/bun": "^1.4.5",
     "@types/jsdom": "^30.0.0",
     "@types/prompts": "^2.4.9",
-    "autoprefixer": "^10.7.0",
+    "autoprefixer": "^10.7.1",
     "budoux": "^0.10.4",
     "contentlayer": "^0.3.4",
     "feed": "^6.0.0",
@@ -46,7 +46,7 @@
     "remark-mdx-frontmatter": "^6.0.0",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "shiki": "^4.6.0",
     "tailwindcss": "^4.3.3",
     "tocbot": "^4.36.4",
@@ -58,8 +58,8 @@
     "kagayaki": "^0.1.0"
   },
   "dependencies": {
-    "hono": "^4.13.8",
-    "honox": "^0.1.62",
+    "hono": "^4.13.23",
+    "honox": "^0.1.63",
     "mermaid": "^12.4.0",
     "playwright": "^1.65.1"
   },
