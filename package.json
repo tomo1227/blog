@@ -58,7 +58,7 @@
     "kagayaki": "^0.1.0"
   },
   "dependencies": {
-    "hono": "^4.13.23",
+    "hono": "^5.0.0",
     "honox": "^0.1.63",
     "mermaid": "^12.4.1",
     "playwright": "^1.65.1"
