@@ -56,7 +56,7 @@ Claude > 設定 > 開発者を開きます。
 
 VSCodeなどで以下のように編集します。
 
-```json title="claude_desktop_config.json"
+```json:claude_desktop_config.json
 {
     "mcpServers": {
         "weather": {
@@ -71,7 +71,7 @@ VSCodeなどで以下のように編集します。
 
 上記の場合だと、`weather`がMCPサーバ名で、`command`にサーバ起動の実行コマンドを指定、`args`に引数を指定します。例えば、上記と同じことをPython(uv)で行う場合は以下のようになります。
 
-```json title="claude_desktop_config.json"
+```json:claude_desktop_config.json
 {
     "mcpServers": {
         "weather": {
@@ -98,7 +98,7 @@ uv add "mcp[cli]" httpx
 
 次にシンプルなMCPサーバを構築します。
 
-```python title="src/server.py"
+```python:src/server.py
 from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP(
@@ -117,7 +117,7 @@ if __name__ == "__main__":
 
 サーバを呼び出すMCPクライアントを実装していきます。
 
-```python title="src/client.py"
+```python:src/client.py
 import asyncio
 
 from mcp import ClientSession
@@ -145,7 +145,7 @@ FastMCPでは、`transport`に`sse`を指定できるのでこちらを使用し
 
 以下ではコンテナで起動する場合の例を挙げます。
 
-```python title="src/server.py
+```python:src/server.py
 from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP(
@@ -169,7 +169,7 @@ Claude Desktop側でMCPサーバと接続してみます。Claude DesktopにはR
 
 ちなみに、私の環境ではコンテナのポートの80はローカルの8000に割り当てられているのでconfigファイルは以下のようになります。
 
-```json title="claude_desktop_config.json"
+```json:claude_desktop_config.json
 {
     "mcpServers": {
         "hello": {

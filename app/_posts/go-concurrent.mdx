@@ -141,7 +141,7 @@ goroutineは実行の順序は担保されていない。
 ゴルーチンは、情報のやり取りにチャネル(channel)を使う。チャネルもスライスやマップと同様に組み込みの型。参照型。
 関数にチャネルを渡すとき、実際はチャネルへのポインタを渡す。チャネルのゼロ値はnil。
 
-```go title="チャネルの生成"
+```go:チャネルの生成
 ch := make(chan int)
 ```
 
@@ -175,7 +175,7 @@ ch := make(chan int, 10)
 
 `ch <-chan int`とすると受信専用、`ch chan<- int`のようにすると送信専用のチャネルであることを示し、関数に渡すことができる。
 
-```go title="送信専用のchannel"
+```go:送信専用のchannel
 c := make(chan<- int, 10)
 
 // キューに送信
@@ -185,7 +185,7 @@ c <- 10
 fmt.Println(<-c)
 ```
 
-```go title="受信専用のchannel"
+```go:受信専用のchannel
 // 受信専用の容量10のchannel作成
 c := make(<-chan int, 10)
 
@@ -528,7 +528,7 @@ sync.WaitGroupは明示的な初期化の必要はない。宣言するだけで
 * Done : カウンタをデクリメントする。処理が終了した時に呼ばれる
 * Wait : カウンタが0になるまで、それを含むgoroutineを停止する
 
-```go title="WaitGroup使い方"
+```go:WaitGroup使い方
 var wg sync.WaitGroup
 
 wg.Add(1)
@@ -548,7 +548,7 @@ fmt.Println("タスクがすべて完了")
 
 [playground](https://go.dev/play/p/SCP9XUuuWNj)
 
-```go title="waitgroup使用しない例"
+```go:waitgroup使用しない例
 func main() {
  fmt.Println("開始")
 
@@ -615,7 +615,7 @@ initを用いると、イミュータブルなパッケージレベルの状態�
 
 [playground](https://go.dev/play/p/0OgjRnXpZAi)
 
-```go title="sync.onceの使用例"
+```go:sync.onceの使用例
 func main() {
  var once sync.Once
  f := func() {
@@ -631,7 +631,7 @@ func main() {
 
 [playground](https://go.dev/play/p/b6QDJnP0kpE)
 
-```go title="並行処理の例"
+```go:並行処理の例
 func main() {
  var once sync.Once
  f := func() {

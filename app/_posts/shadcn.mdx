@@ -59,7 +59,7 @@ Ok to proceed? (y) y
 
 初期化が完了すると、`components.json`と`src/lib/utils.ts` が作成されます。
 
-```ts title="src/lib/utils.ts"
+```ts:src/lib/utils.ts
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
 
@@ -68,7 +68,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 ```
 
-```json title="components.json"
+```json:components.json
 {
   "$schema": "https://ui.shadcn.com/schema.json",
   "style": "new-york",
@@ -107,7 +107,7 @@ $ npx shadcn@latest add accordion
 
 <Accordion title="accordion.tsx">
 
-```tsx title="components/ui/accordion.tsx"
+```tsx:components/ui/accordion.tsx
 "use client"
 
 import * as React from "react"
@@ -171,7 +171,7 @@ export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }
 
 インストールした`Accordion`を以下のようにpage.tsxからインポートします。
 
-```tsx title="src/app/sample/page.tsx"
+```tsx:src/app/sample/page.tsx
 import {
   Accordion,
   AccordionContent,
@@ -203,7 +203,7 @@ Rechartという機能を使って、さまざまなグラフを簡単に導入�
 
 chartを導入する場合は、`package.json`を以下を追記します。
 
-```json title="package.json"
+```json:package.json
 "overrides": {
   "react-is": "^19.0.0"
 }
