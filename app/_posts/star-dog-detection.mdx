@@ -116,7 +116,7 @@ K(i)=\frac{g(i)}{S}
 \sum_{i=-r}^{r}K(i)=1
 ```
 
-```rust title="1次元カーネルの生成"
+```rust:1次元カーネルの生成
 fn gaussian_kernel_1d(sigma: f32) -> Vec<f32> {
     let radius = (sigma * 3.0).ceil().max(1.0) as i32;
     let mut kernel = Vec::with_capacity((radius * 2 + 1) as usize);
@@ -143,7 +143,7 @@ fn gaussian_kernel_1d(sigma: f32) -> Vec<f32> {
 2次元ガウシアンは $G(x,y)=Gx(x)Gy(y)$という性質があります。そのため、1次元ガウシアンカーネルを縦と横に1次元畳み込みで計算することで計算量を $O(N^2)$ から $O(2N)$ に削減することができます。
 $\sigma = 0$の時は何もしません。
 
-```rust title="ガウスフィルタの実装"
+```rust:ガウスフィルタの実装
 fn gaussian_blur(img: &GrayImageF32, sigma: f32) -> Vec<f32> {
     if sigma <= 0.0 {
         return img.data.clone();

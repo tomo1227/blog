@@ -33,7 +33,7 @@ func main() {
 ```
 ````
 
-```go title="hello"
+```go:hello
 func main() {
   fmt.Println("hello")
 }
@@ -289,7 +289,7 @@ bun i mermaid rehype-mermaid
 
 次に`rehype-mermaid` を `vite.config.ts` の `rehypePlugins` に追加します。
 
-```ts title="vite.config.ts"
+```ts:vite.config.ts
 rehypePlugins: [
   rehypeSlug,
   rehypeKatex,
@@ -301,7 +301,7 @@ rehypePlugins: [
 
 また、SSRのexternalにも `mermaid` を追加します。
 
-```ts title="vite.config.ts"
+```ts:vite.config.ts
 ssr: {
   target: "node" as SSRTarget,
   external: [

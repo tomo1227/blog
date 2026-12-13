@@ -29,7 +29,7 @@ panic!はマクロ。
 
 Cargo.tomlの`[profile.*]`に以下を記述すると、パニックになった際の挙動をロールバックから異常終了に変更できる。
 
-```toml showLineNumbers title="Cargo.toml"
+```toml:Cargo.toml showLineNumbers
 [profile.dev]
 panic = 'abort'
 
@@ -74,7 +74,7 @@ Aborted
 
 <Accordion title="RUST_BACKTRACE = 1の場合">
 
-```shellsession title="実行結果"
+```shellsession:実行結果
 $ export RUST_BACKTRACE=1
 $ cargo run
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s
@@ -97,7 +97,7 @@ note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose bac
 
 <Accordion title="RUST_BACKTRACE = fullの場合">
 
-```shellsession title="実行結果"
+```shellsession:実行結果
 $ export RUST_BACKTRACE=full
 vscode ➜ /workspace/tmp (feature/update_template) $ cargo run
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s
@@ -261,7 +261,7 @@ fn main() {
 
 これを実行すると、以下のようになる。
 
-```shell title="実行結果"
+```shell:実行結果
 thread 'main' panicked at src/main.rs:12:12:
 called `Result::unwrap()` on an `Err` value: "ゼロはダメ"
 ```
