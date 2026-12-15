@@ -12,7 +12,7 @@
       },
       "devDependencies": {
         "@hono/cli": "1.0.0-rc.9",
-        "@hono/vite-build": "^1.11.1",
+        "@hono/vite-build": "^1.13.0",
         "@hono/vite-ssg": "^0.3.3",
         "@mdx-js/rollup": "^3.1.1",
         "@shikijs/transformers": "^4.6.1",
@@ -205,7 +205,7 @@
 
     "@hono/node-server": ["@hono/node-server@1.19.19", "", { "peerDependencies": { "hono": "^4" } }, "sha512-Fy9R7PACOzHU9LDpfnuzVyuVYevKQRcEG2mZhmfc+DRdmayEd3RVfa2XOt2IgGcPNgA77Yk63KBszepcMFK5Ng=="],
 
-    "@hono/vite-build": ["@hono/vite-build@1.12.0", "", { "peerDependencies": { "hono": "*" } }, "sha512-tcCrlU28wb3ioLtJRdkKW8wU4XGiW9jtp9XTKXT9dSq4IYW95lckJx+N1jlBtgkI1oaCd34pZ6T0c56bil8Jtg=="],
+    "@hono/vite-build": ["@hono/vite-build@1.13.0", "", { "peerDependencies": { "hono": "*" } }, "sha512-L7mRCcB7e4nLZwXwyYMRok7H3NS4CKBPq3f2XsyDi2XpdDx5Sjlmc0lXVWI58BdPcbSq7ZcnMRS9SRDg+A2Ytw=="],
 
     "@hono/vite-dev-server": ["@hono/vite-dev-server@0.25.3", "", { "dependencies": { "@hono/node-server": "^1.19.11", "minimatch": "^9.0.3" }, "peerDependencies": { "hono": "*", "miniflare": "*", "wrangler": "*" }, "optionalPeers": ["miniflare", "wrangler"] }, "sha512-w3uQ0KQF0i/SDcJ6+d5njEFTr6pbolajrt/GxV0pliYL+4ywiBqiOFRWSpwW3mTuZ80boww7+ZxJTGTBIzyBQg=="],
 
