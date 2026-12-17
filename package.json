@@ -54,7 +54,7 @@
     "vite": "^8.4.2",
     "vite-plugin-sitemap": "^0.11.0",
     "vite-plugin-static-copy": "^4.1.1",
-    "wrangler": "^4.98.0",
+    "wrangler": "^4.173.1",
     "kagayaki": "^0.2.0"
   },
   "dependencies": {
