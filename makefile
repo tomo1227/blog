@@ -28,7 +28,7 @@ login:
 
 .PHONY: deploy
 deploy:
-	bun run deploy
+	bun run deploy -- --env production
 
 .PHONY: up
 up:

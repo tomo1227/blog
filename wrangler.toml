@@ -1,6 +1,5 @@
 name = "tomomon-blog"
 compatibility_date = "2026-12-01"
-workers_dev = false
 
 [assets]
 directory = "./dist"
@@ -14,3 +13,6 @@ head_sampling_rate = 0.1
 [observability.traces]
 enabled = true
 head_sampling_rate = 0.1
+
+[env.production]
+workers_dev = false
