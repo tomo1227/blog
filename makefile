@@ -22,6 +22,14 @@ build:
 post:
 	bun run post
 
+.PHONY: login
+login:
+	bun run login
+
+.PHONY: deploy
+deploy:
+	bun run deploy
+
 .PHONY: up
 up:
 	docker compose up -d
